@@ -95,6 +95,7 @@ function layout({ path, title, desc, body, current = '', tones = false, light = 
 <link rel="alternate" hreflang="es" href="https://letanger.com/es/${cleanPath(path)}">
 <link rel="alternate" hreflang="x-default" href="https://letanger.com/${cleanPath(path)}">
 <link rel="icon" href="${P}assets/favicon.svg" type="image/svg+xml">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f1376f6c-96b6-4f6a-bdcf-f92aeb1d3c93" data-domains="letanger.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${P}assets/css/styles.css?v=${VER.css}">
@@ -847,6 +848,7 @@ legal('confidentialite.html', 'Vos données', 'Politique de confidentialité',
     ]],
     ['Cookies', [
       'Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience. La carte Google Maps intégrée à la page Contact et le moteur de réservation peuvent déposer leurs propres cookies lorsque vous les utilisez.',
+      'Nous mesurons la fréquentation du site avec Umami, sans cookie et sans aucune donnée personnelle : des statistiques anonymes (pages vues, pays, site d’origine), hébergées dans l’Union européenne.',
     ]],
     ['Durée de conservation', [
       'Vos données sont conservées le temps nécessaire à votre séjour et au suivi de votre demande, puis pendant les durées imposées par la loi (obligations comptables et administratives).',

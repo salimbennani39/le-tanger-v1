@@ -668,4 +668,8 @@ add({
   "Contactez Le Tanger Résidence Hôtelière, à M'nar Palm, Tanger, par WhatsApp, téléphone ou email. Adresse et plan d'accès.": "Contact Le Tanger Résidence Hôtelière, in M'nar Palm, Tangier, by WhatsApp, phone or email. Address and map.",
 });
 
+add({
+  'Nous mesurons la fréquentation du site avec Umami, sans cookie et sans aucune donnée personnelle : des statistiques anonymes (pages vues, pays, site d’origine), hébergées dans l’Union européenne.': 'We measure site traffic with Umami, without cookies and without any personal data: anonymous statistics (pages viewed, country, referring site), hosted in the European Union.',
+});
+
 export default en;
