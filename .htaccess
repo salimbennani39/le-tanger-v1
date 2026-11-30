@@ -9,6 +9,12 @@ RewriteRule ^(.*)$ https://letanger.com/$1 [R=301,L]
 # home pages live at /, /en/ and /es/ (never .../index.html)
 RewriteCond %{THE_REQUEST} \s/((?:en/|es/)?)index\.html[\s?]
 RewriteRule ^ /%1 [R=301,L]
+# old WordPress links with ?p=, ?page_id=... showed the home page: send them to the home page, without the query
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|tag|s|m|attachment_id|replytocom|preview|post_type|elementor_library|feed|amp)= [NC]
+RewriteRule ^(index\.html)?$ /? [R=301,L]
+# old short addresses: real permanent redirects
+RewriteRule ^(en/|es/)?evenements\.html$ /$1celebrations.html#evenements [R=301,NE,L]
+RewriteRule ^(en/|es/)?residences/penthouse-piscine-privee-bloc-([23])\.html$ /$1residences/penthouse-piscine-privee-pavillon-$2.html [R=301,L]
 # source files, tools and git data are never served
 RewriteRule ^(\.git|src|tools|graphify-out)(/|$) - [F,L]
 RewriteRule ^(README\.md|BRIEF\.md|vercel\.json|\.gitignore|\.nojekyll)$ - [F,L]
