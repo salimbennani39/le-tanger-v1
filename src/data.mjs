@@ -40,7 +40,7 @@ export const rooms = [
     hover: 'penthouse-salon',
     title: 'Penthouse', sub: 'Piscine privée · Pavillon 3', seo: "Penthouse avec piscine privée à Tanger, pavillon 3",
     tags: ['piscine', 'mer', 'famille'],
-    surface: 120, beds: '1 lit double + 2 lits simples', sofaBed: true, baths: 2, guests: '4 à 6',
+    bedrooms: 2, surface: 120, beds: '1 lit double + 2 lits simples', sofaBed: true, baths: 2, guests: '4 à 6',
     hook: 'Le joyau de la résidence : une piscine suspendue et une terrasse plein ciel face à la Méditerranée.',
     body: [
       "Un penthouse d'exception avec une piscine privée suspendue et une vue panoramique sur la Méditerranée. Sa vaste terrasse à ciel ouvert offre un cadre exclusif, pour des moments de détente en famille ou entre amis.",
@@ -54,7 +54,7 @@ export const rooms = [
     cover: 'ph2-2', hover: 'ph2-1',
     title: 'Penthouse', sub: 'Piscine privée · Pavillon 2', seo: "Penthouse avec piscine privée à Tanger, pavillon 2",
     tags: ['piscine', 'mer', 'famille'],
-    surface: 120, beds: '1 lit double + 2 lits simples', sofaBed: true, baths: 2, guests: '4 à 6',
+    bedrooms: 2, surface: 120, beds: '1 lit double + 2 lits simples', sofaBed: true, baths: 2, guests: '4 à 6',
     hook: 'Une terrasse plein ciel, sa piscine privée et la Méditerranée à l’horizon.',
     body: [
       "Un penthouse panoramique avec piscine privée, dans le pavillon 2 de la résidence. Sa terrasse ouverte sur les collines et la mer offre un cadre exclusif, en famille ou entre amis.",
@@ -68,7 +68,7 @@ export const rooms = [
     cover: 'apt2-salon', hover: 'apt2-1',
     title: 'Appartement 2 chambres', sub: 'Vue mer panoramique', seo: "Appartement 2 chambres vue mer panoramique à Tanger",
     tags: ['mer', 'famille'],
-    surface: 100, beds: '1 lit double + 2 lits simples', baths: 1, guests: '3 à 4',
+    bedrooms: 2, surface: 100, beds: '1 lit double + 2 lits simples', baths: 1, guests: '3 à 4',
     hook: "Un appartement d'angle, une vue à 180° sur la Méditerranée et le lever du soleil sur la mer.",
     body: [
       "Le charme d'un appartement d'angle unique, avec une vue panoramique à 180° sur la Méditerranée. Spacieux et moderne, il réunit deux chambres (un lit double et deux lits simples), une salle de bain élégante, un salon convivial et une cuisine entièrement équipée.",
@@ -82,7 +82,7 @@ export const rooms = [
     cover: 'apt1pool-day', hover: 'penthouse-2',
     title: 'Appartement 1 chambre', sub: 'Piscine privée', seo: "Appartement 1 chambre avec piscine privée à Tanger",
     tags: ['piscine', 'jardin'],
-    surface: 85, beds: '1 lit double / 2 lits simples', baths: 1, guests: '2',
+    bedrooms: 1, surface: 85, beds: '1 lit double / 2 lits simples', baths: 1, guests: '2',
     hook: 'En rez-de-jardin, de larges baies vitrées et un accès direct à votre piscine privée.',
     body: [
       "Un appartement moderne et lumineux situé en rez-de-jardin, avec un lit double ou deux lits simples, une salle de bain élégante, un salon raffiné et une cuisine équipée. L'option idéale pour un séjour à deux.",
@@ -96,7 +96,7 @@ export const rooms = [
     cover: 'suitepool-salon', hover: 'suitepool-palms',
     title: 'Suite', sub: 'Piscine privée', seo: "Suite avec piscine privée à Tanger",
     tags: ['piscine', 'couple'],
-    surface: 70, beds: '1 lit double', sofaBed: true, baths: 1, guests: '1 à 2',
+    bedrooms: 1, surface: 70, beds: '1 lit double', sofaBed: true, baths: 1, guests: '1 à 2',
     hook: 'Pensée pour deux : une terrasse ensoleillée, la mer au loin et votre propre piscine.',
     body: [
       "Une escapade romantique dans une suite élégante avec piscine privée. Conçue pour les couples, elle séduit par sa terrasse ensoleillée avec vue sur mer, son design raffiné et son ambiance intimiste.",
@@ -111,7 +111,7 @@ export const rooms = [
     cover: 'apt1pano-salon', hover: 'apt1pano-1',
     title: 'Appartement 1 chambre', sub: 'Vue mer panoramique', seo: "Appartement 1 chambre vue mer panoramique à Tanger",
     tags: ['mer', 'couple'],
-    surface: 70, beds: '1 lit double ou 2 lits simples', baths: 1, guests: '2',
+    bedrooms: 1, surface: 70, beds: '1 lit double ou 2 lits simples', baths: 1, guests: '2',
     hook: 'Une terrasse ensoleillée et un accès direct à la piscine à débordement.',
     body: [
       "Un appartement élégant d'une chambre avec une vue mer panoramique. Sa terrasse ensoleillée et son accès direct à la piscine à débordement en font l'endroit parfait pour profiter du soleil méditerranéen.",
@@ -124,7 +124,7 @@ export const rooms = [
     slug: 'appartement-1-chambre-vue-mer',
     title: 'Appartement 1 chambre', sub: 'Vue mer', seo: "Appartement 1 chambre vue mer à Tanger",
     tags: ['mer'],
-    surface: 35, beds: '2 lits simples', baths: 1, guests: '1 à 2',
+    bedrooms: 1, surface: 35, beds: '2 lits simples', baths: 1, guests: '1 à 2',
     hook: "Une terrasse face à l'horizon, un intérieur lumineux et contemporain.",
     body: [
       "Un appartement raffiné avec une vue splendide et une terrasse idéale pour savourer chaque instant face à l'horizon. Son design moderne et ses espaces lumineux créent une atmosphère relaxante.",
@@ -139,7 +139,7 @@ export const rooms = [
     cover: 'suitegarden-3', hover: 'suitegarden-1',
     title: 'Suite', sub: 'Vue jardin', seo: "Suite vue jardin à Tanger",
     tags: ['jardin', 'couple'],
-    surface: 35, beds: '1 lit double', sofaBed: true, baths: 1, guests: '2 à 3',
+    bedrooms: 1, surface: 35, beds: '1 lit double', sofaBed: true, baths: 1, guests: '2 à 3',
     hook: 'Nichée dans la verdure, une terrasse privative ouverte sur le jardin.',
     body: [
       "Nichée dans un cadre verdoyant, à l'étage ou au niveau du jardin, la Suite Vue Jardin réunit calme et design contemporain. Idéale pour les couples ou les petites familles.",
@@ -152,7 +152,7 @@ export const rooms = [
     slug: 'studio-vue-piscine',
     title: 'Studio', sub: 'Vue piscine', seo: "Studio vue piscine à Tanger",
     tags: ['piscine'],
-    surface: 30, beds: '2 lits simples', baths: 1, guests: '1 à 2',
+    bedrooms: 1, surface: 30, beds: '2 lits simples', baths: 1, guests: '1 à 2',
     hook: 'Un studio intimiste, sa terrasse tournée vers la piscine.',
     body: [
       "Ce studio combine confort moderne et atmosphère intimiste. Sa terrasse avec vue sur la piscine crée un cadre idéal pour un séjour relaxant.",
