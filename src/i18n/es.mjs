@@ -498,7 +498,7 @@ add({
   'Kitchenette équipée': 'Kitchenette equipada',
   'Micro-ondes et plaque de cuisson': 'Microondas y placa de cocina',
   'Climatisation': 'Aire acondicionado',
-  'TV écran plat et chaînes satellite': 'TV de pantalla plana y canales por satélite',
+  'TV écran plat': 'TV de pantalla plana',
   'Machine à laver': 'Lavadora',
   'Mobilier extérieur et transats': 'Mobiliario exterior y tumbonas',
   'Linge de lit et serviettes inclus': 'Ropa de cama y toallas incluidas',

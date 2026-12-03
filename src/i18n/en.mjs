@@ -500,7 +500,7 @@ add({
   'Kitchenette équipée': 'Equipped kitchenette',
   'Micro-ondes et plaque de cuisson': 'Microwave and hob',
   'Climatisation': 'Air conditioning',
-  'TV écran plat et chaînes satellite': 'Flat-screen TV and satellite channels',
+  'TV écran plat': 'Flat-screen TV',
   'Machine à laver': 'Washing machine',
   'Mobilier extérieur et transats': 'Outdoor furniture and sun loungers',
   'Linge de lit et serviettes inclus': 'Bed linen and towels included',

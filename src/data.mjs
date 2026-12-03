@@ -22,7 +22,7 @@ export const site = {
 const common = [
   'Climatisation',
   'Wi-Fi haut débit gratuit',
-  'TV écran plat et chaînes satellite',
+  'TV écran plat',
   'Machine à laver',
   'Mobilier extérieur et transats',
   'Linge de lit et serviettes inclus',

@@ -674,3 +674,6 @@ body{font-weight:400;letter-spacing:.005em}
 /* three languages in the menu */
 .lang-menus{display:flex;gap:22px;align-self:flex-start}
 @media (max-width:360px){.lang a,.lang span{padding:12px 3px}.logo small{letter-spacing:.1em}.hdr-right{gap:8px}}
+
+/* filters on Résidences: hidden cards must disappear even though .ritem is a grid */
+.ritem[hidden]{display:none!important}
