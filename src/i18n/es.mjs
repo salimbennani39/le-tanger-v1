@@ -693,4 +693,6 @@ add({
 
 add({ 'Salon décoré de ballons roses, de fleurs et de bougies, vue sur la mer': 'Salón decorado con globos rosas, flores y velas, con vistas al mar' });
 
+add({ 'Piscine privée': 'Piscina privada', 'Vue piscine': 'Vistas a la piscina' });
+
 export default es;

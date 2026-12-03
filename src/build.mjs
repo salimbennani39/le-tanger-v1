@@ -398,7 +398,8 @@ ${pageHero({ media: 'drone-pool', alt: 'La résidence et sa piscine vues du ciel
   <div class="wrap">
     <div class="filters" role="group" aria-label="Filtrer les résidences">
       <button data-filter="all" aria-pressed="true">Toutes</button>
-      <button data-filter="piscine" aria-pressed="false">Piscine privée ou vue piscine</button>
+      <button data-filter="privee" aria-pressed="false">Piscine privée</button>
+      <button data-filter="vuepiscine" aria-pressed="false">Vue piscine</button>
       <button data-filter="mer" aria-pressed="false">Vue mer</button>
       <button data-filter="jardin" aria-pressed="false">Jardin</button>
       <button data-filter="couple" aria-pressed="false">Pour deux</button>

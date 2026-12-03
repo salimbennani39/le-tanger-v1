@@ -39,7 +39,7 @@ export const rooms = [
     slug: 'penthouse-piscine-privee-pavillon-3',
     hover: 'penthouse-salon',
     title: 'Penthouse', sub: 'Piscine privée · Pavillon 3', seo: "Penthouse avec piscine privée à Tanger, pavillon 3",
-    tags: ['piscine', 'mer', 'famille'],
+    tags: ['privee', 'mer', 'famille'],
     bedrooms: 2, surface: 120, beds: '1 lit double + 2 lits simples', sofaBed: true, baths: 2, guests: '4 à 6',
     hook: 'Le joyau de la résidence : une piscine suspendue et une terrasse plein ciel face à la Méditerranée.',
     body: [
@@ -53,7 +53,7 @@ export const rooms = [
     slug: 'penthouse-piscine-privee-pavillon-2',
     cover: 'ph2-2', hover: 'ph2-1',
     title: 'Penthouse', sub: 'Piscine privée · Pavillon 2', seo: "Penthouse avec piscine privée à Tanger, pavillon 2",
-    tags: ['piscine', 'mer', 'famille'],
+    tags: ['privee', 'mer', 'famille'],
     bedrooms: 2, surface: 120, beds: '1 lit double + 2 lits simples', sofaBed: true, baths: 2, guests: '4 à 6',
     hook: 'Une terrasse plein ciel, sa piscine privée et la Méditerranée à l’horizon.',
     body: [
@@ -81,7 +81,7 @@ export const rooms = [
     slug: 'appartement-1-chambre-piscine-privee',
     cover: 'apt1pool-day', hover: 'penthouse-2',
     title: 'Appartement 1 chambre', sub: 'Piscine privée', seo: "Appartement 1 chambre avec piscine privée à Tanger",
-    tags: ['piscine', 'jardin'],
+    tags: ['privee', 'jardin'],
     bedrooms: 1, surface: 85, beds: '1 lit double / 2 lits simples', baths: 1, guests: '2',
     hook: 'En rez-de-jardin, de larges baies vitrées et un accès direct à votre piscine privée.',
     body: [
@@ -95,7 +95,7 @@ export const rooms = [
     slug: 'suite-piscine-privee',
     cover: 'suitepool-salon', hover: 'suitepool-palms',
     title: 'Suite', sub: 'Piscine privée', seo: "Suite avec piscine privée à Tanger",
-    tags: ['piscine', 'couple'],
+    tags: ['privee', 'couple'],
     bedrooms: 1, surface: 70, beds: '1 lit double', sofaBed: true, baths: 1, guests: '1 à 2',
     hook: 'Pensée pour deux : une terrasse ensoleillée, la mer au loin et votre propre piscine.',
     body: [
@@ -151,7 +151,7 @@ export const rooms = [
   {
     slug: 'studio-vue-piscine',
     title: 'Studio', sub: 'Vue piscine', seo: "Studio vue piscine à Tanger",
-    tags: ['piscine'],
+    tags: ['vuepiscine'],
     bedrooms: 1, surface: 30, beds: '2 lits simples', baths: 1, guests: '1 à 2',
     hook: 'Un studio intimiste, sa terrasse tournée vers la piscine.',
     body: [

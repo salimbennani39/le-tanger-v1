@@ -674,4 +674,6 @@ add({
 
 add({ 'Salon décoré de ballons roses, de fleurs et de bougies, vue sur la mer': 'Living room decorated with pink balloons, flowers and candles, with a sea view' });
 
+add({ 'Piscine privée': 'Private pool', 'Vue piscine': 'Pool view' });
+
 export default en;
