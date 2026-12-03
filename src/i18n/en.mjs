@@ -672,4 +672,6 @@ add({
   'Nous mesurons la fréquentation du site avec Umami, sans cookie et sans aucune donnée personnelle : des statistiques anonymes (pages vues, pays, site d’origine), hébergées dans l’Union européenne.': 'We measure site traffic with Umami, without cookies and without any personal data: anonymous statistics (pages viewed, country, referring site), hosted in the European Union.',
 });
 
+add({ 'Salon décoré de ballons roses, de fleurs et de bougies, vue sur la mer': 'Living room decorated with pink balloons, flowers and candles, with a sea view' });
+
 export default en;

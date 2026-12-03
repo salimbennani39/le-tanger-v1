@@ -691,4 +691,6 @@ add({
   'Nous mesurons la fréquentation du site avec Umami, sans cookie et sans aucune donnée personnelle : des statistiques anonymes (pages vues, pays, site d’origine), hébergées dans l’Union européenne.': 'Medimos las visitas del sitio con Umami, sin cookies y sin ningún dato personal: estadísticas anónimas (páginas vistas, país, sitio de procedencia), alojadas en la Unión Europea.',
 });
 
+add({ 'Salon décoré de ballons roses, de fleurs et de bougies, vue sur la mer': 'Salón decorado con globos rosas, flores y velas, con vistas al mar' });
+
 export default es;

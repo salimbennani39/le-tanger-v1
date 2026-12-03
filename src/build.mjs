@@ -365,7 +365,7 @@ ${conciergeTeaser()}
     <div class="split-head"><div><p class="eyebrow rv">Vos moments</p><h2 class="display d-l rv rv-d1">Pour les jours <em>qui comptent.</em></h2></div><p class="lead rv rv-d2">Un anniversaire, une demande en mariage, une nuit de noces, une Saint-Valentin. Une baby shower, une bridal shower.</p></div>
     <div class="duo">
       <a href="${P}celebrations.html#celebrations" class="rv"><div class="frame">${img('celebration-balloons', 'Ballons sur la piscine au coucher du soleil', { sizes: '(max-width:860px) 100vw, 50vw' })}</div><h3>Célébrations</h3><p class="muted">Nous décorons votre chambre pour l'occasion.</p></a>
-      <a href="${P}celebrations.html#evenements" class="rv rv-d2 duo-b"><div class="frame">${img('ph2-2', 'Salon lumineux d’un penthouse', { sizes: '(max-width:860px) 100vw, 50vw' })}</div><h3>Événements</h3><p class="muted">Baby shower, bridal shower.</p></a>
+      <a href="${P}celebrations.html#evenements" class="rv rv-d2 duo-b"><div class="frame">${img('deco-pink', 'Salon décoré de ballons roses, de fleurs et de bougies, vue sur la mer', { sizes: '(max-width:860px) 100vw, 50vw' })}</div><h3>Événements</h3><p class="muted">Baby shower, bridal shower.</p></a>
     </div>
   </div>
 </section>
