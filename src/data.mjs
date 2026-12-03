@@ -39,7 +39,7 @@ export const rooms = [
     slug: 'penthouse-piscine-privee-pavillon-3',
     hover: 'penthouse-salon',
     title: 'Penthouse', sub: 'Piscine privée · Pavillon 3', seo: "Penthouse avec piscine privée à Tanger, pavillon 3",
-    tags: ['privee', 'mer', 'famille'],
+    tags: ['vuepiscine', 'privee', 'mer', 'famille'],
     bedrooms: 2, surface: 120, beds: '1 lit double + 2 lits simples', sofaBed: true, baths: 2, guests: '4 à 6',
     hook: 'Le joyau de la résidence : une piscine suspendue et une terrasse plein ciel face à la Méditerranée.',
     body: [
@@ -67,7 +67,7 @@ export const rooms = [
     slug: 'appartement-2-chambres-vue-mer-panoramique',
     cover: 'apt2-salon', hover: 'apt2-1',
     title: 'Appartement 2 chambres', sub: 'Vue mer panoramique', seo: "Appartement 2 chambres vue mer panoramique à Tanger",
-    tags: ['mer', 'famille'],
+    tags: ['vuepiscine', 'mer', 'famille'],
     bedrooms: 2, surface: 100, beds: '1 lit double + 2 lits simples', baths: 1, guests: '3 à 4',
     hook: "Un appartement d'angle, une vue à 180° sur la Méditerranée et le lever du soleil sur la mer.",
     body: [
@@ -81,7 +81,7 @@ export const rooms = [
     slug: 'appartement-1-chambre-piscine-privee',
     cover: 'apt1pool-day', hover: 'penthouse-2',
     title: 'Appartement 1 chambre', sub: 'Piscine privée', seo: "Appartement 1 chambre avec piscine privée à Tanger",
-    tags: ['privee', 'jardin'],
+    tags: ['vuepiscine', 'privee', 'jardin'],
     bedrooms: 1, surface: 85, beds: '1 lit double / 2 lits simples', baths: 1, guests: '2',
     hook: 'En rez-de-jardin, de larges baies vitrées et un accès direct à votre piscine privée.',
     body: [
@@ -110,7 +110,7 @@ export const rooms = [
     slug: 'appartement-1-chambre-vue-mer-panoramique',
     cover: 'apt1pano-salon', hover: 'apt1pano-1',
     title: 'Appartement 1 chambre', sub: 'Vue mer panoramique', seo: "Appartement 1 chambre vue mer panoramique à Tanger",
-    tags: ['mer', 'couple'],
+    tags: ['vuepiscine', 'mer', 'couple'],
     bedrooms: 1, surface: 70, beds: '1 lit double ou 2 lits simples', baths: 1, guests: '2',
     hook: 'Une terrasse ensoleillée et un accès direct à la piscine à débordement.',
     body: [
@@ -123,7 +123,7 @@ export const rooms = [
   {
     slug: 'appartement-1-chambre-vue-mer',
     title: 'Appartement 1 chambre', sub: 'Vue mer', seo: "Appartement 1 chambre vue mer à Tanger",
-    tags: ['mer'],
+    tags: ['vuepiscine', 'mer'],
     bedrooms: 1, surface: 35, beds: '2 lits simples', baths: 1, guests: '1 à 2',
     hook: "Une terrasse face à l'horizon, un intérieur lumineux et contemporain.",
     body: [
