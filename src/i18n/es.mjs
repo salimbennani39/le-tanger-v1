@@ -91,7 +91,7 @@ add({
   'Précédent': 'Anterior',
   'Suivant': 'Siguiente',
   'Liste des résidences': 'Lista de residencias',
-  '4 à 6 pers.': '4 a 6 pers.',
+  'Jusqu’à 4 pers.': 'Hasta 4 pers.',
   '3 à 4 pers.': '3 a 4 pers.',
   '2 à 3 pers.': '2 a 3 pers.',
   '1 à 2 pers.': '1 a 2 pers.',
@@ -487,7 +487,7 @@ add({
 add({
   'Surface': 'Superficie',
   'Personnes': 'Personas',
-  '4 à 6': '4 a 6', '3 à 4': '3 a 4', '2 à 3': '2 a 3', '1 à 2': '1 a 2',
+  'Jusqu’à 4': 'Hasta 4', '3 à 4': '3 a 4', '2 à 3': '2 a 3', '1 à 2': '1 a 2',
   'Salle de bain': 'Baño',
   'Salles de bain': 'Baños',
   'Chambre': 'Dormitorio',
@@ -536,9 +536,9 @@ add({
   "Le charme d'un appartement d'angle unique, avec une vue panoramique à 180° sur la Méditerranée. Spacieux et moderne, il réunit deux chambres (un lit double et deux lits simples), une salle de bain élégante, un salon convivial et une cuisine entièrement équipée.": 'El encanto de un apartamento esquinero único, con vistas panorámicas de 180° al Mediterráneo. Amplio y moderno, reúne dos dormitorios (una cama doble y dos camas individuales), un baño elegante, un salón acogedor y una cocina totalmente equipada.',
   'Son orientation permet de profiter du lever du soleil face à la mer. Il accueille 3 à 4 personnes, pour un séjour en famille ou entre amis.': 'Su orientación permite disfrutar del amanecer frente al mar. Para 3 a 4 personas, en familia o con amigos.',
   'Un penthouse panoramique avec piscine privée, dans le pavillon 2 de la résidence. Sa terrasse ouverte sur les collines et la mer offre un cadre exclusif, en famille ou entre amis.': 'Un penthouse panorámico con piscina privada, en el pabellón 2 de la residencia. Su terraza abierta a las colinas y al mar ofrece un entorno exclusivo, en familia o con amigos.',
-  'Deux chambres (un lit double et deux lits simples), deux salles de bain, un grand salon baigné de lumière, une cuisine moderne et des finitions haut de gamme. Il accueille 4 à 6 personnes.': 'Dos dormitorios (una cama doble y dos camas individuales), dos baños, un gran salón bañado de luz, una cocina moderna y acabados de alta gama. Para 4 a 6 personas.',
+  'Deux chambres (un lit double et deux lits simples), deux salles de bain, un grand salon baigné de lumière, une cuisine moderne et des finitions haut de gamme. Il accueille jusqu’à 4 personnes.': 'Dos dormitorios (una cama doble y dos camas individuales), dos baños, un gran salón bañado de luz, una cocina moderna y acabados de alta gama. Para hasta 4 personas.',
   "Un penthouse d'exception avec une piscine privée suspendue et une vue panoramique sur la Méditerranée. Sa vaste terrasse à ciel ouvert offre un cadre exclusif, pour des moments de détente en famille ou entre amis.": 'Un penthouse excepcional con una piscina privada suspendida y vistas panorámicas al Mediterráneo. Su amplia terraza al aire libre ofrece un entorno exclusivo para momentos de relax en familia o con amigos.',
-  'Deux chambres (un lit double et deux lits simples), deux salles de bain, un salon lumineux, une cuisine moderne et des finitions haut de gamme. Situé dans le pavillon 3, il offre une vue complète sur la piscine, le jardin et la mer. Il accueille 4 à 6 personnes.': 'Dos dormitorios (una cama doble y dos camas individuales), dos baños, un salón luminoso, una cocina moderna y acabados de alta gama. Situado en el pabellón 3, ofrece vistas completas a la piscina, al jardín y al mar. Para 4 a 6 personas.',
+  'Deux chambres (un lit double et deux lits simples), deux salles de bain, un salon lumineux, une cuisine moderne et des finitions haut de gamme. Situé dans le pavillon 3, il offre une vue complète sur la piscine, le jardin et la mer. Il accueille jusqu’à 4 personnes.': 'Dos dormitorios (una cama doble y dos camas individuales), dos baños, un salón luminoso, una cocina moderna y acabados de alta gama. Situado en el pabellón 3, ofrece vistas completas a la piscina, al jardín y al mar. Para hasta 4 personas.',
   'Ce studio combine confort moderne et atmosphère intimiste. Sa terrasse avec vue sur la piscine crée un cadre idéal pour un séjour relaxant.': 'Este estudio combina confort moderno y un ambiente íntimo. Su terraza con vistas a la piscina es el marco ideal para una estancia relajante.',
   'Pour 1 à 2 personnes : deux lits simples, une kitchenette et une salle de bain moderne. Un choix parfait pour les voyageurs en quête de sérénité.': 'Para 1 a 2 personas: dos camas individuales, una kitchenette y un baño moderno. Una elección perfecta para los viajeros en busca de serenidad.',
   'Une escapade romantique dans une suite élégante avec piscine privée. Conçue pour les couples, elle séduit par sa terrasse ensoleillée avec vue sur mer, son design raffiné et son ambiance intimiste.': 'Una escapada romántica en una elegante suite con piscina privada. Pensada para parejas, seduce por su terraza soleada con vistas al mar, su diseño refinado y su ambiente íntimo.',
@@ -551,10 +551,10 @@ add({
 const SEO_FR = ["Penthouse avec piscine privée à Tanger, pavillon 3", "Penthouse avec piscine privée à Tanger, pavillon 2", "Appartement 2 chambres vue mer panoramique à Tanger", "Appartement 1 chambre avec piscine privée à Tanger", "Suite avec piscine privée à Tanger", "Appartement 1 chambre vue mer panoramique à Tanger", "Appartement 1 chambre vue mer à Tanger", "Suite vue jardin à Tanger", "Studio vue piscine à Tanger"];
 const SEO_ES = ["Penthouse con piscina privada en Tánger, pabellón 3", "Penthouse con piscina privada en Tánger, pabellón 2", "Apartamento de 2 dormitorios con vistas panorámicas al mar en Tánger", "Apartamento de 1 dormitorio con piscina privada en Tánger", "Suite con piscina privada en Tánger", "Apartamento de 1 dormitorio con vistas panorámicas al mar en Tánger", "Apartamento de 1 dormitorio con vistas al mar en Tánger", "Suite con vistas al jardín en Tánger", "Estudio con vistas a la piscina en Tánger"];
 
-const guests = { '2 personnes': '2 personas', '1 à 2 personnes': '1 a 2 personas', '2 à 3 personnes': '2 a 3 personas', '3 à 4 personnes': '3 a 4 personas', '4 à 6 personnes': '4 a 6 personas' };
+const guests = { '2 personnes': '2 personas', '1 à 2 personnes': '1 a 2 personas', '2 à 3 personnes': '2 a 3 personas', '3 à 4 personnes': '3 a 4 personas', 'jusqu’à 4 personnes': 'hasta 4 personas' };
 [
-  ['Penthouse', 'Penthouse', 'piscine privée · pavillon 3', 'piscina privada · pabellón 3', 120, '4 à 6 personnes', 'Le joyau de la résidence : une piscine suspendue et une terrasse plein ciel face à la Méditerranée.', 'La joya de la residencia: una piscina suspendida y una terraza a cielo abierto frente al Mediterráneo.'],
-  ['Penthouse', 'Penthouse', 'piscine privée · pavillon 2', 'piscina privada · pabellón 2', 120, '4 à 6 personnes', 'Une terrasse plein ciel, sa piscine privée et la Méditerranée à l’horizon.', 'Una terraza a cielo abierto, su piscina privada y el Mediterráneo en el horizonte.'],
+  ['Penthouse', 'Penthouse', 'piscine privée · pavillon 3', 'piscina privada · pabellón 3', 120, 'jusqu’à 4 personnes', 'Le joyau de la résidence : une piscine suspendue et une terrasse plein ciel face à la Méditerranée.', 'La joya de la residencia: una piscina suspendida y una terraza a cielo abierto frente al Mediterráneo.'],
+  ['Penthouse', 'Penthouse', 'piscine privée · pavillon 2', 'piscina privada · pabellón 2', 120, 'jusqu’à 4 personnes', 'Une terrasse plein ciel, sa piscine privée et la Méditerranée à l’horizon.', 'Una terraza a cielo abierto, su piscina privada y el Mediterráneo en el horizonte.'],
   ['Appartement 2 chambres', 'Apartamento de 2 dormitorios', 'vue mer panoramique', 'vistas panorámicas al mar', 100, '3 à 4 personnes', "Un appartement d'angle, une vue à 180° sur la Méditerranée et le lever du soleil sur la mer.", 'Un apartamento esquinero, vistas de 180° al Mediterráneo y el amanecer sobre el mar.'],
   ['Appartement 1 chambre', 'Apartamento de 1 dormitorio', 'piscine privée', 'piscina privada', 85, '2 personnes', 'En rez-de-jardin, de larges baies vitrées et un accès direct à votre piscine privée.', 'A nivel del jardín, amplios ventanales y acceso directo a su piscina privada.'],
   ['Suite', 'Suite', 'piscine privée', 'piscina privada', 70, '1 à 2 personnes', 'Pensée pour deux : une terrasse ensoleillée, la mer au loin et votre propre piscine.', 'Pensada para dos: una terraza soleada, el mar a lo lejos y su propia piscina.'],

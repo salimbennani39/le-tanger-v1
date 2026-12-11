@@ -91,7 +91,7 @@ add({
   'Précédent': 'Previous',
   'Suivant': 'Next',
   'Liste des résidences': 'List of residences',
-  '4 à 6 pers.': '4 to 6 guests',
+  'Jusqu’à 4 pers.': 'Up to 4 guests',
   '3 à 4 pers.': '3 to 4 guests',
   '2 à 3 pers.': '2 to 3 guests',
   '1 à 2 pers.': '1 to 2 guests',
@@ -489,7 +489,7 @@ add({
 add({
   'Surface': 'Size',
   'Personnes': 'Guests',
-  '4 à 6': '4 to 6', '3 à 4': '3 to 4', '2 à 3': '2 to 3', '1 à 2': '1 to 2',
+  'Jusqu’à 4': 'Up to 4', '3 à 4': '3 to 4', '2 à 3': '2 to 3', '1 à 2': '1 to 2',
   'Salle de bain': 'Bathroom',
   'Salles de bain': 'Bathrooms',
   'Chambre': 'Bedroom',
@@ -538,9 +538,9 @@ add({
   "Le charme d'un appartement d'angle unique, avec une vue panoramique à 180° sur la Méditerranée. Spacieux et moderne, il réunit deux chambres (un lit double et deux lits simples), une salle de bain élégante, un salon convivial et une cuisine entièrement équipée.": 'The charm of a one-of-a-kind corner apartment, with a 180° panoramic view of the Mediterranean. Spacious and modern, it has two bedrooms (one double bed and two single beds), an elegant bathroom, a friendly living room and a fully equipped kitchen.',
   'Son orientation permet de profiter du lever du soleil face à la mer. Il accueille 3 à 4 personnes, pour un séjour en famille ou entre amis.': 'Its orientation lets you enjoy the sunrise facing the sea. It sleeps 3 to 4, for a stay with family or friends.',
   'Un penthouse panoramique avec piscine privée, dans le pavillon 2 de la résidence. Sa terrasse ouverte sur les collines et la mer offre un cadre exclusif, en famille ou entre amis.': 'A panoramic penthouse with a private pool, in pavilion 2 of the residence. Its terrace, open to the hills and the sea, is an exclusive setting for family or friends.',
-  'Deux chambres (un lit double et deux lits simples), deux salles de bain, un grand salon baigné de lumière, une cuisine moderne et des finitions haut de gamme. Il accueille 4 à 6 personnes.': 'Two bedrooms (one double bed and two single beds), two bathrooms, a large living room bathed in light, a modern kitchen and high-end finishes. It sleeps 4 to 6.',
+  'Deux chambres (un lit double et deux lits simples), deux salles de bain, un grand salon baigné de lumière, une cuisine moderne et des finitions haut de gamme. Il accueille jusqu’à 4 personnes.': 'Two bedrooms (one double bed and two single beds), two bathrooms, a large living room bathed in light, a modern kitchen and high-end finishes. It sleeps up to 4.',
   "Un penthouse d'exception avec une piscine privée suspendue et une vue panoramique sur la Méditerranée. Sa vaste terrasse à ciel ouvert offre un cadre exclusif, pour des moments de détente en famille ou entre amis.": 'An exceptional penthouse with a private suspended pool and a panoramic view of the Mediterranean. Its vast open-air terrace is an exclusive setting for relaxing with family or friends.',
-  'Deux chambres (un lit double et deux lits simples), deux salles de bain, un salon lumineux, une cuisine moderne et des finitions haut de gamme. Situé dans le pavillon 3, il offre une vue complète sur la piscine, le jardin et la mer. Il accueille 4 à 6 personnes.': 'Two bedrooms (one double bed and two single beds), two bathrooms, a bright living room, a modern kitchen and high-end finishes. Located in pavilion 3, it offers a full view of the pool, the garden and the sea. It sleeps 4 to 6.',
+  'Deux chambres (un lit double et deux lits simples), deux salles de bain, un salon lumineux, une cuisine moderne et des finitions haut de gamme. Situé dans le pavillon 3, il offre une vue complète sur la piscine, le jardin et la mer. Il accueille jusqu’à 4 personnes.': 'Two bedrooms (one double bed and two single beds), two bathrooms, a bright living room, a modern kitchen and high-end finishes. Located in pavilion 3, it offers a full view of the pool, the garden and the sea. It sleeps up to 4.',
   'Ce studio combine confort moderne et atmosphère intimiste. Sa terrasse avec vue sur la piscine crée un cadre idéal pour un séjour relaxant.': 'This studio combines modern comfort with an intimate atmosphere. Its terrace overlooking the pool is an ideal setting for a relaxing stay.',
   'Pour 1 à 2 personnes : deux lits simples, une kitchenette et une salle de bain moderne. Un choix parfait pour les voyageurs en quête de sérénité.': 'For 1 to 2 guests: two single beds, a kitchenette and a modern bathroom. A perfect choice for travellers in search of serenity.',
   'Une escapade romantique dans une suite élégante avec piscine privée. Conçue pour les couples, elle séduit par sa terrasse ensoleillée avec vue sur mer, son design raffiné et son ambiance intimiste.': 'A romantic escape in an elegant suite with a private pool. Designed for couples, it charms with its sunny sea-view terrace, refined design and intimate mood.',
@@ -553,10 +553,10 @@ add({
 const SEO_FR = ["Penthouse avec piscine privée à Tanger, pavillon 3", "Penthouse avec piscine privée à Tanger, pavillon 2", "Appartement 2 chambres vue mer panoramique à Tanger", "Appartement 1 chambre avec piscine privée à Tanger", "Suite avec piscine privée à Tanger", "Appartement 1 chambre vue mer panoramique à Tanger", "Appartement 1 chambre vue mer à Tanger", "Suite vue jardin à Tanger", "Studio vue piscine à Tanger"];
 const SEO_EN = ["Penthouse with private pool in Tangier, pavilion 3", "Penthouse with private pool in Tangier, pavilion 2", "Two-bedroom apartment with panoramic sea view in Tangier", "One-bedroom apartment with private pool in Tangier", "Suite with private pool in Tangier", "One-bedroom apartment with panoramic sea view in Tangier", "One-bedroom sea-view apartment in Tangier", "Garden-view suite in Tangier", "Pool-view studio in Tangier"];
 
-const guests = { '2 personnes': '2 guests', '1 à 2 personnes': '1 to 2 guests', '2 à 3 personnes': '2 to 3 guests', '3 à 4 personnes': '3 to 4 guests', '4 à 6 personnes': '4 to 6 guests' };
+const guests = { '2 personnes': '2 guests', '1 à 2 personnes': '1 to 2 guests', '2 à 3 personnes': '2 to 3 guests', '3 à 4 personnes': '3 to 4 guests', 'jusqu’à 4 personnes': 'up to 4 guests' };
 [
-  ['Penthouse', 'Penthouse', 'piscine privée · pavillon 3', 'private pool · pavilion 3', 120, '4 à 6 personnes', 'Le joyau de la résidence : une piscine suspendue et une terrasse plein ciel face à la Méditerranée.', 'The jewel of the residence: a suspended pool and an open-sky terrace facing the Mediterranean.'],
-  ['Penthouse', 'Penthouse', 'piscine privée · pavillon 2', 'private pool · pavilion 2', 120, '4 à 6 personnes', 'Une terrasse plein ciel, sa piscine privée et la Méditerranée à l’horizon.', 'An open-sky terrace, its private pool and the Mediterranean on the horizon.'],
+  ['Penthouse', 'Penthouse', 'piscine privée · pavillon 3', 'private pool · pavilion 3', 120, 'jusqu’à 4 personnes', 'Le joyau de la résidence : une piscine suspendue et une terrasse plein ciel face à la Méditerranée.', 'The jewel of the residence: a suspended pool and an open-sky terrace facing the Mediterranean.'],
+  ['Penthouse', 'Penthouse', 'piscine privée · pavillon 2', 'private pool · pavilion 2', 120, 'jusqu’à 4 personnes', 'Une terrasse plein ciel, sa piscine privée et la Méditerranée à l’horizon.', 'An open-sky terrace, its private pool and the Mediterranean on the horizon.'],
   ['Appartement 2 chambres', 'Two-bedroom apartment', 'vue mer panoramique', 'panoramic sea view', 100, '3 à 4 personnes', "Un appartement d'angle, une vue à 180° sur la Méditerranée et le lever du soleil sur la mer.", 'A corner apartment, a 180° view of the Mediterranean and sunrise over the sea.'],
   ['Appartement 1 chambre', 'One-bedroom apartment', 'piscine privée', 'private pool', 85, '2 personnes', 'En rez-de-jardin, de larges baies vitrées et un accès direct à votre piscine privée.', 'On the garden level, large picture windows and direct access to your private pool.'],
   ['Suite', 'Suite', 'piscine privée', 'private pool', 70, '1 à 2 personnes', 'Pensée pour deux : une terrasse ensoleillée, la mer au loin et votre propre piscine.', 'Designed for two: a sunny terrace, the sea in the distance and your own pool.'],

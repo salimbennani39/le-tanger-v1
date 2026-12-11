@@ -519,7 +519,7 @@ rooms.forEach((r, i) => {
   const layoutCls = ['g-wide', 'g-2', 'g-3', 'g-3', 'g-2', 'g-2', 'g-2', 'g-wide'];
   page(`residences/${r.slug}.html`, {
     title: `${r.seo} · Le Tanger`, current: 'residences.html', ogImg: r.imgs[0],
-    desc: `${r.seo}, ${r.surface} m², ${r.guests} personnes. ${r.hook}`,
+    desc: `${r.seo}, ${r.surface} m², ${r.guests.toLowerCase()} personnes. ${r.hook}`,
     body: () => `
 ${pageHero({ media: r.hero || r.imgs[0], alt: roomPlain(r), eyebrow: `<a href="${P}residences.html" style="text-decoration:none">Résidences</a> / ${r.surface} m²`, title: roomName(r), lead: r.hook })}
 <section class="sec">
