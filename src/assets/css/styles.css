@@ -677,3 +677,17 @@ body{font-weight:400;letter-spacing:.005em}
 
 /* filters on Résidences: hidden cards must disappear even though .ritem is a grid */
 .ritem[hidden]{display:none!important}
+
+/* page groupes */
+.group-facts{margin-top:0}
+.group-teaser{padding-top:0}
+.group-contact{scroll-margin-top:0}
+.group-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.closing .group-lines{margin:2.4rem auto 0}
+/* 8 menu items since "Groupes": switch to the burger menu earlier, so the header never overflows */
+@media (max-width:1400px){.nav{display:none}.burger{display:flex}}
+@media (max-width:1500px){.sunset{display:none}}
+/* 12 lines in the full-screen menu: slightly smaller on phones, with air above the button */
+@media (max-width:860px){.menu nav a{font-size:clamp(1.6rem,7vw,2.6rem)}.menu-foot{padding-top:24px}}
+.menu{overflow-y:auto}
+@media (min-width:861px){.menu nav{display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-auto-columns:max-content;column-gap:clamp(60px,9vw,140px);row-gap:6px}.menu nav a{font-size:clamp(1.9rem,5.4vh,3.2rem)}.menu-foot{padding-top:24px}.menu-foot .btn{align-self:flex-start}}

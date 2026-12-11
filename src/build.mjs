@@ -59,6 +59,7 @@ const NAV = [
   ['residences.html', 'Résidences'],
   ['pool-day.html', 'Pool Day'],
   ['le-feu.html', 'Le Feu'],
+  ['groupes.html', 'Groupes'],
   ['celebrations.html', 'Célébrations & événements'],
   ['conciergerie.html', 'Conciergerie'],
   ['collection-telephones.html', 'Collection'],
@@ -70,7 +71,7 @@ const MORE = [['a-propos.html', 'Le lieu'], ['contact.html', 'Contact'], ['blog.
 /* home is served at / (not /index.html) */
 const cleanPath = path => path === 'index.html' ? '' : path;
 const homeHref = P => P || './';
-function layout({ path, title, desc, body, current = '', tones = false, light = false, ogImg = 'hero-pool-sunset' }) {
+function layout({ path, title, desc, body, current = '', tones = false, light = false, ogImg = 'hero-pool-sunset', cta = null }) {
   const depth = path.split('/').length - 1;
   P = '../'.repeat(depth);
   const nav = NAV.map(([h, l]) => `<a href="${P}${h}"${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
@@ -110,7 +111,7 @@ function layout({ path, title, desc, body, current = '', tones = false, light = 
     <div class="hdr-right">
       <span class="sunset" title="Heure du coucher du soleil à Tanger aujourd'hui"><i></i><span class="sunset-l">Coucher du soleil</span> <span data-sunset class="num">--:--</span></span>
       <!--lang:hdr-->
-      ${book('Réserver', 'btn btn-primary')}
+      ${cta || book('Réserver', 'btn btn-primary')}
       <button class="burger" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
@@ -118,7 +119,7 @@ function layout({ path, title, desc, body, current = '', tones = false, light = 
 <div class="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu-top"><a class="logo" href="${homeHref(P)}">${LOGO}<small>Résidence hôtelière</small></a><button class="close" aria-label="Fermer le menu">×</button></div>
   <nav>${[['index.html', 'Accueil'], ...NAV, ...MORE].map(([h, l]) => `<a href="${h === 'index.html' ? homeHref(P) : P + h}">${l}</a>`).join('')}</nav>
-  <div class="menu-foot">${book('Réserver', 'btn btn-primary')}<a href="${site.phoneHref}">${site.phone}</a><span>Coucher du soleil ce soir à <span data-sunset>--:--</span></span><!--lang:menu--></div>
+  <div class="menu-foot">${cta || book('Réserver', 'btn btn-primary')}<a href="${site.phoneHref}">${site.phone}</a><span>Coucher du soleil ce soir à <span data-sunset>--:--</span></span><!--lang:menu--></div>
 </div>
 <main id="main">
 ${html}
@@ -147,6 +148,7 @@ function footer() {
       </div>
       <div><h4>Séjourner</h4><ul>
         <li><a href="${P}residences.html">Résidences</a></li>
+        <li><a href="${P}groupes.html">Groupes</a></li>
         <li><a href="${P}pool-day.html">Pool Day</a></li>
         <li><a href="${P}le-feu.html">Le Feu</a></li>
         <li><a href="${P}celebrations.html">Célébrations & événements</a></li>
@@ -266,6 +268,15 @@ const conciergeTeaser = () => `
   </div>
 </section>`;
 
+const groupTeaser = (cls = '') => `
+<section class="sec ${cls}">
+  <div class="wrap">
+    <div class="split-head" style="margin-bottom:0"><div><p class="eyebrow rv">Groupes</p><h2 class="display d-l rv rv-d1">La résidence entière, <em>rien que pour vous.</em></h2></div>
+    <div><p class="lead rv rv-d2">Grande famille, entreprise ou agence : réservez les 30 logements, jusqu’à 83 personnes.</p>
+    <a class="btn btn-line rv rv-d3" style="margin-top:2rem" href="${P}groupes.html">Venir en groupe ${icon.arrow}</a></div></div>
+  </div>
+</section>`;
+
 /* ---------- pages ---------- */
 const pages = [];
 const page = (path, opts) => pages.push({ path, ...opts });
@@ -336,6 +347,8 @@ page('index.html', {
   </div>
   <div class="rail" tabindex="0" aria-label="Liste des résidences">${rooms.map(roomCard).join('')}</div>
 </section>
+
+${groupTeaser('group-teaser')}
 
 <section class="feature" data-tone-section="gold">
   <div class="feature-media">${img('pool-8333', 'Piscine à débordement au coucher du soleil', { sizes: '(max-width:860px) 100vw, 55vw', par: 0.1 })}</div>
@@ -421,6 +434,7 @@ ${pageHero({ media: 'drone-pool', alt: 'La résidence et sa piscine vues du ciel
     </div>
   </div>
 </section>
+${groupTeaser('ground-paper')}
 ${breakfastSection()}
 <section class="sec ground-paper">
   <div class="wrap grid-2" style="align-items:start">
@@ -432,6 +446,71 @@ ${breakfastSection()}
   </div>
 </section>
 ${closing('Votre horizon <em>vous attend.</em>')}`,
+});
+
+/* GROUPES: the whole residence for one group. Quoted by hand, so no online booking button here. */
+const groupWa = () => `${site.whatsapp}?text=${encodeURIComponent('Bonjour, je souhaite réserver la résidence pour un groupe. Dates : … Nombre de personnes : …')}`;
+const groupStay = [
+  ['penthouse-1', 'Terrasse et piscine privée d’un penthouse', 'Jusqu’à 4 personnes chacun', 'Deux penthouses, <em>120 m².</em>', 'Deux chambres, une grande terrasse et une piscine privée dans chaque penthouse.'],
+  ['suitepool-1', 'Suite avec piscine privée, de plain-pied', 'Rez-de-chaussée', 'Les suites <em>avec piscine privée.</em>', 'Accès par une rampe, sans escalier. Un vrai confort pour les grands-parents.'],
+  ['apt2-1', 'Terrasse de l’appartement 2 chambres, vue sur la mer', 'Jusqu’à 4 personnes', 'L’appartement 2 chambres, <em>100 m².</em>', 'Vue panoramique sur la mer. Au 3e étage, sans ascenseur.'],
+];
+page('groupes.html', {
+  title: 'Groupes et privatisation à Tanger, jusqu’à 83 personnes | Le Tanger', current: 'groupes.html', ogImg: 'pool-6-pleine',
+  desc: 'Réservez la résidence entière à Tanger : 30 logements, jusqu’à 83 personnes, deux piscines à débordement. Familles, entreprises et agences. Devis sur demande.',
+  cta: '<a class="btn btn-primary" href="#devis">Devis</a>',
+  body: () => `
+${pageHero({ media: 'pool-6-pleine', alt: 'La résidence et une piscine à débordement', eyebrow: 'Groupes et privatisation', title: 'La résidence entière, <em>rien que pour vous.</em>', lead: 'Jusqu’à 83 personnes, face au détroit de Gibraltar, à environ 8 minutes de Tanger.' })}
+<section class="sec">
+  <div class="wrap">
+    <div class="room-facts group-facts">
+      <div><b class="num">83</b><span>Personnes</span></div>
+      <div><b class="num">30</b><span>Logements</span></div>
+      <div><b class="num">2</b><span>Piscines à débordement</span></div>
+      <div><b class="num">≈ 8 min</b><span>De Tanger</span></div>
+    </div>
+    <div class="split-head" style="margin-top:clamp(72px,9vw,130px)"><div><p class="eyebrow rv">Pour qui</p><h2 class="display d-l rv rv-d1">Tous ensemble, <em>chacun chez soi.</em></h2></div><p class="lead rv rv-d2">Un seul lieu pour tout le groupe. Le soir, chacun retrouve son logement et son calme.</p></div>
+    <div class="steps">
+      <div class="rv"><h3>Familles</h3><p>Toutes les générations réunies. Chaque famille a sa porte, sa salle de bain et sa cuisine ou kitchenette.</p></div>
+      <div class="rv rv-d1"><h3>Entreprises</h3><p>Séminaires et retraites. Les logements et les espaces extérieurs sont réunis au même endroit.</p></div>
+      <div class="rv rv-d2"><h3>Agences</h3><p>Un seul contact pour votre dossier. Tarifs agence sur demande.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec ground-paper">
+  <div class="wrap">
+    <div class="split-head"><div><p class="eyebrow rv">Les logements</p><h2 class="display d-l rv rv-d1">Où dort <em>chacun.</em></h2></div><p class="lead rv rv-d2">30 logements : appartements, suites, studios et penthouses. Avec une ou deux chambres, avec ou sans piscine privée.</p></div>
+    <div class="phones group-stay">${groupStay.map(([im, alt, e, t, d], k) => `<article class="rv rv-d${k}"><div class="frame">${img(im, alt, { sizes: '(max-width:860px) 100vw, 33vw' })}</div><p class="eyebrow">${e}</p><h3>${t}</h3><p class="muted">${d}</p></article>`).join('')}</div>
+    <a class="btn btn-line rv" style="margin-top:clamp(40px,5vw,72px)" href="${P}residences.html">Voir tous les logements ${icon.arrow}</a>
+  </div>
+</section>
+<section class="feature rev">
+  <div class="feature-media">${img('feu-night-8450', 'Le salon de pierre et son feu, le soir', { sizes: '(max-width:860px) 100vw, 55vw', par: 0.1 })}</div>
+  <div class="feature-copy">
+    <p class="eyebrow rv">Sur place et autour</p>
+    <h2 class="display d-l rv rv-d1">De quoi remplir <em>vos journées.</em></h2>
+    <ul class="check rv rv-d2" style="margin-top:2rem">
+      <li>Deux piscines à débordement</li>
+      <li>Salon de pierre au coin du feu</li>
+      <li>Petit-déjeuner servi en chambre</li>
+      <li>Transferts aéroport</li>
+      <li>Balades à cheval et sorties en buggy</li>
+      <li>Excursions à Chefchaouen, à Asilah et aux grottes d’Hercule</li>
+    </ul>
+    <p class="note rv rv-d3" style="margin-top:1.4rem">La résidence reste un lieu calme : heures calmes de 20h00 à 10h00, événements avec l’accord de la direction.</p>
+  </div>
+</section>
+<section class="closing ground-dark group-contact" id="devis">
+  <div class="wrap">
+    <h2 class="display d-xl rv">Parlons <em>de votre groupe.</em></h2>
+    <p class="rv rv-d1">Donnez-nous vos dates et le nombre de personnes. Nous préparons votre devis.</p>
+    <div class="group-ctas rv rv-d2">
+      <a class="btn btn-primary" href="${groupWa()}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:${site.email}?subject=Le%20Tanger%20%C2%B7%20Groupe">Envoyer un e-mail</a>
+    </div>
+    <p class="group-lines rv rv-d3"><a href="${site.phoneHref}">${site.phone}</a> · <a href="mailto:${site.email}">${site.email}</a></p>
+  </div>
+</section>`,
 });
 
 /* ROOM PAGES */

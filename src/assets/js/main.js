@@ -213,6 +213,8 @@
   const menu = $('.menu');
   $('.burger')?.addEventListener('click', () => { menu.classList.add('open'); document.body.classList.add('menu-open'); $('.close', menu).focus(); });
   $('.close', menu)?.addEventListener('click', () => { menu.classList.remove('open'); document.body.classList.remove('menu-open'); $('.burger').focus(); });
+  /* a link to a section of the same page must close the menu */
+  $('a[href^="#"]', menu)?.addEventListener('click', () => { menu.classList.remove('open'); document.body.classList.remove('menu-open'); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) $('.close', menu).click(); });
 
   /* ---------- reveal ---------- */
