@@ -691,3 +691,34 @@ body{font-weight:400;letter-spacing:.005em}
 @media (max-width:860px){.menu nav a{font-size:clamp(1.6rem,7vw,2.6rem)}.menu-foot{padding-top:24px}}
 .menu{overflow-y:auto}
 @media (min-width:861px){.menu nav{display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-auto-columns:max-content;column-gap:clamp(60px,9vw,140px);row-gap:6px}.menu nav a{font-size:clamp(1.9rem,5.4vh,3.2rem)}.menu-foot{padding-top:24px}.menu-foot .btn{align-self:flex-start}}
+
+/* ---------- journal (blog) ---------- */
+.post-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(40px,6vw,80px)}
+.post-card{display:block;text-decoration:none;color:inherit}
+.post-card .frame{overflow:hidden}
+.post-card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.post-card:hover img{transform:scale(1.03)}
+.post-card .eyebrow{margin-top:18px}
+.post-card h2{font-family:var(--f-display);font-weight:300;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.2;margin:8px 0 10px}
+.post-more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.9rem;letter-spacing:.04em}
+.post-more svg{width:16px;height:16px}
+.post-wrap{max-width:760px}
+.post-date{font-size:.85rem;margin-top:1rem}
+.post-img{max-width:1100px;margin-top:clamp(32px,5vw,56px);margin-bottom:clamp(32px,5vw,56px)}
+.post-img img{width:100%;height:100%;object-fit:cover}
+.post-facts{background:var(--paper,#F3E9DA);padding:clamp(20px,3vw,32px);border-radius:2px}
+.post-facts dl{margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 24px}
+.post-facts dt{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-soft)}
+.post-facts dd{margin:4px 0 0;font-size:1.05rem}
+.post section{margin-top:clamp(36px,5vw,56px)}
+.post h2{font-family:var(--f-display);font-weight:300;font-size:clamp(1.5rem,2.4vw,2rem);margin:0 0 14px}
+.post section p{color:var(--fg-soft);line-height:1.8;margin:0 0 14px;font-size:1.05rem}
+.post-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:clamp(32px,4vw,48px)}
+.post-faq details{border-top:1px solid var(--rule);padding:16px 0}
+.post-faq details:last-child{border-bottom:1px solid var(--rule)}
+.post-faq summary{cursor:pointer;font-size:1.05rem;list-style:none}
+.post-faq summary::-webkit-details-marker{display:none}
+.post-faq summary::after{content:'+';float:right;color:var(--fg-soft)}
+.post-faq details[open] summary::after{content:'−'}
+.post-faq details p{margin:10px 0 0}
+.post-src{font-size:.8rem;margin-top:2rem}

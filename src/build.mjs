@@ -8,6 +8,9 @@ import { createHash } from 'node:crypto';
 import { translate } from './i18n/translate.mjs';
 import en from './i18n/en.mjs';
 import es from './i18n/es.mjs';
+import { posts, postTexts } from './posts.mjs';
+/* blog texts come with their own translations */
+for (const [fr, en_, es_] of postTexts()) { const k = fr.replace(/\s+/g, ' ').trim(); en[k] = en_; es[k] = es_; }
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* cache-busting: a new version tag whenever the CSS or JS changes, so browsers never show an old stylesheet */
@@ -71,7 +74,7 @@ const MORE = [['a-propos.html', 'Le lieu'], ['contact.html', 'Contact'], ['blog.
 /* home is served at / (not /index.html) */
 const cleanPath = path => path === 'index.html' ? '' : path;
 const homeHref = P => P || './';
-function layout({ path, title, desc, body, current = '', tones = false, light = false, ogImg = 'hero-pool-sunset', cta = null }) {
+function layout({ path, title, desc, body, current = '', tones = false, light = false, ogImg = 'hero-pool-sunset', cta = null, article = false }) {
   const depth = path.split('/').length - 1;
   P = '../'.repeat(depth);
   const nav = NAV.map(([h, l]) => `<a href="${P}${h}"${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
@@ -84,7 +87,7 @@ function layout({ path, title, desc, body, current = '', tones = false, light = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#15100C">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${article ? 'article' : 'website'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="https://letanger.com/assets/img/${ogImg}-1200.webp">
@@ -101,6 +104,7 @@ function layout({ path, title, desc, body, current = '', tones = false, light = 
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${P}assets/css/styles.css?v=${VER.css}">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Hotel', name: site.full, address: { '@type': 'PostalAddress', streetAddress: "M'nar Palm", addressLocality: 'Tanger', postalCode: '90000', addressCountry: 'MA' }, telephone: site.phone, email: site.email, url: 'https://letanger.com', checkinTime: '15:00', checkoutTime: '12:00' })}</script>
+<!--ld-->
 </head>
 <body data-tone="day">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -889,13 +893,46 @@ ${closing()}`,
 });
 
 /* BLOG */
+const postHref = p => `${P}journal/${p.slug}.html`;
 page('blog.html', {
   title: 'Journal · Le Tanger', light: true,
   desc: 'Le journal de Le Tanger : Tanger, la Méditerranée et l’art de séjourner.',
   body: () => `
-<section class="sec" style="padding-top:clamp(140px,16vw,220px)"><div class="wrap blog-empty"><p class="eyebrow">Journal</p><h1 class="display d-xl">Bientôt, <em>nos histoires.</em></h1><p class="lead" style="margin-top:1.6rem">Tanger, la Méditerranée, nos adresses préférées. Les premiers articles arrivent très vite.</p><div style="margin-top:2.4rem"><a class="btn btn-ghost" href="${site.social.instagram}" target="_blank" rel="noopener">Suivre sur Instagram</a></div></div></section>
+<section class="sec" style="padding-top:clamp(140px,16vw,220px)"><div class="wrap">
+  <p class="eyebrow">Journal</p><h1 class="display d-xl">Nos histoires</h1>
+  <p class="lead" style="margin-top:1.4rem;max-width:640px">Tanger, la Méditerranée et l’art de séjourner.</p>
+  <div class="post-list">${posts.map(p => `<a class="post-card" href="${postHref(p)}">
+    <div class="frame" style="aspect-ratio:3/2">${img(p.img, p.imgAlt[0], { sizes: '(max-width:860px) 100vw, 50vw' })}</div>
+    <p class="eyebrow"><span>${p.tag[0]}</span> · <span>${p.dateText[0]}</span></p>
+    <h2>${p.title[0]}</h2>
+    <p class="muted">${p.desc[0]}</p>
+    <span class="post-more">Lire l’article ${icon.arrow}</span></a>`).join('')}</div>
+</div></section>
 ${closing()}`,
 });
+posts.forEach(p => page(`journal/${p.slug}.html`, {
+  title: `${p.title[0]} · Le Tanger`, desc: p.desc[0], light: true, current: 'blog.html', ogImg: p.img, article: true,
+  ld: tr => ({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'BlogPosting', headline: tr(p.title[0]), description: tr(p.desc[0]), datePublished: p.date, dateModified: p.date, image: `https://letanger.com/assets/img/${p.img}-2400.webp`, author: { '@type': 'Organization', name: 'Le Tanger Résidence Hôtelière' }, publisher: { '@type': 'Organization', name: 'Le Tanger Résidence Hôtelière', url: 'https://letanger.com' } },
+    { '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: tr(q[0]), acceptedAnswer: { '@type': 'Answer', text: tr(a[0]) } })) },
+  ] }),
+  body: () => `
+<article class="sec post" style="padding-top:clamp(140px,16vw,220px)"><div class="wrap post-wrap">
+  <p class="eyebrow"><a href="${P}blog.html" style="text-decoration:none">Journal</a> · <span>${p.tag[0]}</span></p>
+  <h1 class="display d-l">${p.title[0]}</h1>
+  <p class="lead" style="margin-top:1.4rem">${p.lead[0]}</p>
+  <p class="muted post-date">Publié le <time datetime="${p.date}">${p.dateText[0]}</time></p>
+</div>
+<div class="wrap post-img"><div class="frame" style="aspect-ratio:3/2">${img(p.img, p.imgAlt[0], { eager: true, sizes: '(max-width:1100px) 100vw, 1100px' })}</div></div>
+<div class="wrap post-wrap">
+  <aside class="post-facts"><p class="eyebrow">En bref</p><dl>${p.facts.map(([k, v]) => `<div><dt>${k[0]}</dt><dd>${v[0]}</dd></div>`).join('')}</dl></aside>
+  ${p.sections.map(([h, paras]) => `<section><h2>${h[0]}</h2>${paras.map(x => `<p>${x[0]}</p>`).join('')}</section>`).join('')}
+  <div class="post-cta">${book()}<a class="btn btn-ghost" href="${site.whatsapp}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+  <section class="post-faq"><h2>Questions fréquentes</h2>${p.faq.map(([q, a]) => `<details><summary>${q[0]}</summary><p>${a[0]}</p></details>`).join('')}</section>
+  <p class="muted post-src"><span>Sources :</span> <span>${p.sources}</span></p>
+</div></article>
+${closing()}`,
+}));
 
 /* LEGAL */
 const legal = (path, eyebrow, title, intro, sections) => page(path, {
@@ -1014,7 +1051,9 @@ for (const p of pages) {
   for (const l of LANGS) {
     const out = join(ROOT, l.dir, p.path);
     mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, langSwitch(l.dict ? toLang(html, l, missing[l.code]) : html, p.path, l).replaceAll('__LANGDIR__', l.dir));
+    const tr = t => (l.dict && l.dict[t.replace(/\s+/g, ' ').trim()]) || t;
+    const ld = p.ld ? `<script type="application/ld+json">${JSON.stringify(p.ld(tr)).replace(/</g, '\\u003c')}</script>` : '';
+    writeFileSync(out, langSwitch(l.dict ? toLang(html, l, missing[l.code]) : html, p.path, l).replaceAll('__LANGDIR__', l.dir).replace('<!--ld-->', ld));
   }
 }
 for (const l of LANGS) if (missing[l.code].size) console.log(`NO ${l.name.toUpperCase()} YET (add to src/i18n/${l.code}.mjs):\n- ${[...missing[l.code]].join('\n- ')}`);
