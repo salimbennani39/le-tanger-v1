@@ -141,7 +141,7 @@ p{text-wrap:pretty;max-width:62ch}
 
 /* residences rail (home) */
 .rail-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,5vw,64px)}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,30vw,420px);gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 28px;scrollbar-width:thin;scrollbar-color:var(--fg-soft) transparent;cursor:grab}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,30vw,420px);gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding:0 var(--gutter) 28px;scrollbar-width:thin;scrollbar-color:var(--fg-soft) transparent;cursor:grab}
 .rail.drag{cursor:grabbing;scroll-snap-type:none}
 .rail::-webkit-scrollbar{height:3px}.rail::-webkit-scrollbar-thumb{background:var(--fg-soft)}
 .card{scroll-snap-align:start;text-decoration:none;display:block}
