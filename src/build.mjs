@@ -825,7 +825,7 @@ page('galerie.html', {
   desc: 'Les résidences, les piscines, le feu et la lumière de Tanger en images.',
   body: () => `
 ${pageHero({ media: 'drone-pool-clean', alt: 'La résidence et ses piscines vues du ciel', eyebrow: 'Galerie', title: 'Voyage <em>en images.</em>', short: true })}
-<section class="sec"><div class="wrap">${[3, 2].map(cols => `<div class="stagger s${cols}" data-gallery>${[...Array(cols).keys()].map(c => `<div class="st-col">${galleryList.map((n, k) => [n, k]).filter(([, k]) => k % cols === c).map(([n, k]) => `<button data-full="${full(n)}" class="rv r${k % 5}" style="aspect-ratio:${webpSize(n).join('/')}" aria-label="Agrandir la photo">${img(n, 'Le Tanger', { sizes: cols === 3 ? '33vw' : '50vw' })}</button>`).join('')}</div>`).join('')}</div>`).join('')}</div></section>
+<section class="sec sec-gal"><div class="wrap">${[3, 2].map(cols => `<div class="stagger s${cols}" data-gallery>${[...Array(cols).keys()].map(c => `<div class="st-col">${galleryList.map((n, k) => [n, k]).filter(([, k]) => k % cols === c).map(([n, k]) => `<button data-full="${full(n)}" class="rv r${k % 5}" style="aspect-ratio:${webpSize(n).join('/')}" aria-label="Agrandir la photo">${img(n, 'Le Tanger', { sizes: cols === 3 ? '33vw' : '50vw' })}</button>`).join('')}</div>`).join('')}</div>`).join('')}</div></section>
 ${closing()}`,
 });
 

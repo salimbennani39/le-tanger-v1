@@ -219,7 +219,16 @@
 
   /* ---------- reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-  $$('.rv, .clipin, .line-mask').forEach(el => io.observe(el));
+  $$('.rv, .clipin, .line-mask').forEach(el => el.closest('.stagger') || io.observe(el));
+  /* gallery: each photo rises as soon as its place reaches the screen (the margin makes up for its lowered start), once it is loaded so no empty tile moves */
+  const gio = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    gio.unobserve(en.target);
+    const im = $('img', en.target);
+    im.loading = 'eager';
+    Promise.race([im.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]).then(() => en.target.classList.add('in'));
+  }), { rootMargin: '0px 0px 110px 0px' });
+  $$('.stagger .rv').forEach(el => gio.observe(el));
 
   /* ---------- tone drift (the sun sets as you scroll) ---------- */
   const toned = $$('[data-tone-section]');
