@@ -8,3 +8,4 @@
 /* pages of the Résidences section melt into each other instead of flashing (browsers without this simply open the page) */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:ease-in-out}
+html.hold::view-transition-old(root),html.hold::view-transition-new(root),html.hold .phero-copy{animation-play-state:paused}

@@ -103,7 +103,11 @@ function layout({ path, title, desc, body, current = '', tones = false, light = 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${P}assets/css/styles.css?v=${VER.css}">${css ? `
-<link rel="stylesheet" href="${P}assets/css/${css}">` : ''}
+<link rel="stylesheet" href="${P}assets/css/${css}">` : ''}${css?.startsWith('room.css') ? `
+<script>/* keep the photo of the previous page on screen until this page's own photo is ready: no dark flash in between */
+addEventListener('pagereveal',e=>{const t=e.viewTransition,h=document.documentElement;if(!t)return;t.ready.catch(()=>{});t.finished.catch(()=>{});h.classList.add('hold');
+const go=()=>h.classList.remove('hold'),end=Date.now()+2000;setTimeout(go,2000);
+(function look(){const i=document.querySelector('.phero-media img');if(i)i.decode().then(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),go);else if(Date.now()<end)setTimeout(look,16)})()})</script>` : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Hotel', name: site.full, address: { '@type': 'PostalAddress', streetAddress: "M'nar Palm", addressLocality: 'Tanger', postalCode: '90000', addressCountry: 'MA' }, telephone: site.phone, email: site.email, url: 'https://letanger.com', checkinTime: '15:00', checkoutTime: '12:00' })}</script>
 <!--ld-->
 </head>
