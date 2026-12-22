@@ -110,7 +110,7 @@ const W=2000,H=1632,world=$('world'),body=root.querySelector('.x'),calm=matchMed
 let pav=null,timer;
 // upright, lighter films on phones; a film that is closed stops downloading
 // change FV when a film is replaced, so browsers do not keep the old one
-const FV='?v=4';
+const FV='?v=5';
 const mob=()=>innerWidth<700&&innerWidth<innerHeight?'-m':'';
 const drop=()=>setTimeout(()=>{if(body.classList.contains('pav'))return;const v=$('film').querySelector('video');if(v){v.removeAttribute('src');v.load()}},400);
 
