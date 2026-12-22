@@ -124,7 +124,7 @@ export const rooms = [
     slug: 'appartement-1-chambre-vue-mer',
     title: 'Appartement 1 chambre', sub: 'Vue mer', seo: "Appartement 1 chambre vue mer à Tanger",
     tags: ['vuepiscine', 'mer'],
-    bedrooms: 1, surface: 35, beds: '2 lits simples', baths: 1, guests: '1 à 2',
+    bedrooms: 1, surface: 45, beds: '2 lits simples', baths: 1, guests: '1 à 2',
     hook: "Une terrasse face à l'horizon, un intérieur lumineux et contemporain.",
     body: [
       "Un appartement raffiné avec une vue splendide et une terrasse idéale pour savourer chaque instant face à l'horizon. Son design moderne et ses espaces lumineux créent une atmosphère relaxante.",
