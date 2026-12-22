@@ -110,7 +110,7 @@ const W=2000,H=1632,world=$('world'),body=root.querySelector('.x'),calm=matchMed
 let pav=null,timer;
 // upright, lighter films on phones; a film that is closed stops downloading
 // change FV when a film is replaced, so browsers do not keep the old one
-const FV='?v=2';
+const FV='?v=4';
 const mob=()=>innerWidth<700&&innerWidth<innerHeight?'-m':'';
 const drop=()=>setTimeout(()=>{if(body.classList.contains('pav'))return;const v=$('film').querySelector('video');if(v){v.removeAttribute('src');v.load()}},400);
 
@@ -138,15 +138,39 @@ PAVS.forEach(p=>{
 function enter(p){
   if(pav||body.classList.contains('pav'))return;
   scrollTo({top:0,behavior:calm?'auto':'smooth'});clearTimeout(timer);body.classList.remove('tour','rising');pav=p;world.classList.add('move');body.classList.add('diving');layout();
-  $('film').innerHTML=p.film?`<video muted playsinline preload="auto" poster="${p.film}.jpg${FV}" src="${p.film}${mob()}.mp4${FV}"></video>`:`<img src="${p.photo}" alt="">`;
+  $('film').innerHTML=p.film?`<video muted loop playsinline preload="auto" poster="${p.film}.jpg${FV}" src="${p.film}${mob()}.mp4${FV}"></video>`:`<img src="${p.photo}" alt="">`;
   $('pName').textContent=`${tr('Pavillon')} ${p.n}`;$('pNote').textContent=p.note;
   $('rail').replaceChildren(...p.u.map(k=>{const u=UNITS[k],b=document.createElement('a');b.className='card';b.href=`residences/${k}.html`;
-    b.innerHTML=`<img src="${img(u.i)}" alt=""><div><strong>${u.t}</strong><em>${u.s}</em><small>${u.m} m² · ${u.g}</small></div>`; return b}));
+    b.innerHTML=`<img src="${img(u.i)}" alt=""><div><strong>${u.t}</strong><em>${u.s}</em><small>${u.m} m² · ${u.g}</small></div>`;
+    b.onpointerenter=b.onfocus=b.ontouchstart=()=>hero(b.href);b.onclick=e=>go(e,b);return b}));
   $('rail').scrollLeft=0;
   timer=setTimeout(()=>{body.classList.add('pav');const v=$('film').querySelector('video');
     if(v){if(!calm)v.play().catch(()=>{})}else $('film').firstChild.className='drift';
-    $('out').focus({preventScroll:true})},calm?0:320);
+    $('out').focus({preventScroll:true});setTimeout(()=>{if(pav===p)p.u.forEach(k=>hero(new URL(`residences/${k}.html`,location.href).href))},900)},calm?0:320);
 }
+// a clicked card grows into the opening photo of its page: read that photo from the page itself, ahead of the click
+const heroes={};
+function hero(url){return heroes[url]??=fetch(url).then(r=>r.text()).then(t=>{
+  const a=new DOMParser().parseFromString(t,'text/html').querySelector('.phero-media img'),i=new Image;if(!a)return null;
+  const abs=u=>new URL(u,url).href;i.sizes='100vw';i.srcset=(a.getAttribute('srcset')||'').split(',').map(x=>{const [u,w]=x.trim().split(/\s+/);return abs(u)+' '+w}).join(', ');i.src=abs(a.getAttribute('src'));i.alt='';
+  return i.decode().then(()=>i)}).catch(()=>{delete heroes[url];return null})}
+function clearGo(){document.querySelector('.xp-go')?.remove()}
+function go(e,b){
+  if(calm||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||document.querySelector('.xp-go')){if(document.querySelector('.xp-go'))e.preventDefault();return}
+  e.preventDefault();
+  const pic=b.querySelector('img'),from=pic.getBoundingClientRect(),o=document.createElement('div');o.className='xp-go';
+  o.innerHTML='<div class="xp-go-floor"></div><div class="xp-go-box"><div class="xp-go-in"></div></div>';document.body.append(o);
+  const box=o.lastChild,inn=box.firstChild,to=box.getBoundingClientRect(),one=pic.cloneNode();inn.append(one);
+  const ease='cubic-bezier(.6,0,.15,1)',ms=720,px=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  const grow=box.animate([{...px(from),borderRadius:'6px 6px 0 0'},{...px(to),borderRadius:'0'}],{duration:ms,easing:ease,fill:'both'});
+  box.classList.add('on');o.firstChild.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:ms,fill:'both'});
+  const ready=hero(b.href).then(i=>{if(!i)return;const h=i.cloneNode();inn.append(h);return h.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out',fill:'both'}).finished});
+  const wait=t=>new Promise(r=>setTimeout(r,t));
+  Promise.all([grow.finished,Promise.race([ready,wait(1300)])]).catch(()=>{}).then(()=>{location.href=b.href});
+  // if the page cannot open (no connection), the guest is not left on a frozen photo
+  setTimeout(clearGo,9000);
+}
+addEventListener('pageshow',e=>{if(e.persisted)clearGo()});addEventListener('pagereveal',clearGo);
 function fly(){
   if(pav)return;
   scrollTo({top:0,behavior:calm?'auto':'smooth'});
