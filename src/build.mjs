@@ -15,7 +15,7 @@ for (const [fr, en_, es_] of postTexts()) { const k = fr.replace(/\s+/g, ' ').tr
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* cache-busting: a new version tag whenever the CSS or JS changes, so browsers never show an old stylesheet */
 const hash8 = f => createHash('md5').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8);
-const VER = { css: hash8('src/assets/css/styles.css'), js: hash8('src/assets/js/main.js'), vid: hash8('assets/video/hero-film.mp4') };
+const VER = { css: hash8('src/assets/css/styles.css'), js: hash8('src/assets/js/main.js'), vid: hash8('assets/video/hero-film.mp4'), xp: hash8('src/assets/js/explorer.js'), xpCss: hash8('src/assets/css/explorer.css'), room: hash8('src/assets/css/room.css') };
 const LOGO = readFileSync(join(ROOT, 'src/logo-inline.svg'), 'utf8');
 cpSync(join(ROOT, 'src/assets/css'), join(ROOT, 'assets/css'), { recursive: true });
 cpSync(join(ROOT, 'src/assets/js'), join(ROOT, 'assets/js'), { recursive: true });
@@ -74,7 +74,7 @@ const MORE = [['a-propos.html', 'Le lieu'], ['contact.html', 'Contact'], ['blog.
 /* home is served at / (not /index.html) */
 const cleanPath = path => path === 'index.html' ? '' : path;
 const homeHref = P => P || './';
-function layout({ path, title, desc, body, current = '', tones = false, light = false, ogImg = 'hero-pool-sunset', cta = null, article = false }) {
+function layout({ path, title, desc, body, current = '', tones = false, light = false, ogImg = 'hero-pool-sunset', cta = null, article = false, css = '', js = '' }) {
   const depth = path.split('/').length - 1;
   P = '../'.repeat(depth);
   const nav = NAV.map(([h, l]) => `<a href="${P}${h}"${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
@@ -102,7 +102,8 @@ function layout({ path, title, desc, body, current = '', tones = false, light = 
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f1376f6c-96b6-4f6a-bdcf-f92aeb1d3c93" data-domains="letanger.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${P}assets/css/styles.css?v=${VER.css}">
+<link rel="stylesheet" href="${P}assets/css/styles.css?v=${VER.css}">${css ? `
+<link rel="stylesheet" href="${P}assets/css/${css}">` : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Hotel', name: site.full, address: { '@type': 'PostalAddress', streetAddress: "M'nar Palm", addressLocality: 'Tanger', postalCode: '90000', addressCountry: 'MA' }, telephone: site.phone, email: site.email, url: 'https://letanger.com', checkinTime: '15:00', checkoutTime: '12:00' })}</script>
 <!--ld-->
 </head>
@@ -132,7 +133,8 @@ ${footer()}
 <a class="wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${icon.wa}</a>
 ${tones ? '<div class="sun" aria-hidden="true"><div class="clip"><div class="disc"></div></div><div class="hz"></div><div class="t">après-midi</div></div>' : ''}
 <div class="lb" role="dialog" aria-modal="true" aria-label="Galerie"><button class="lb-x" aria-label="Fermer">×</button><button class="lb-p" aria-label="Photo précédente">${icon.left}</button><img alt=""><button class="lb-n" aria-label="Photo suivante">${icon.arrow}</button></div>
-<script src="${P}assets/js/main.js?v=${VER.js}" defer></script>
+<script src="${P}assets/js/main.js?v=${VER.js}" defer></script>${js ? `
+<script src="${P}assets/js/${js}"></script>` : ''}
 </body>
 </html>`;
 }
@@ -407,12 +409,21 @@ ${closing()}`,
 
 /* RESIDENCES INDEX */
 page('residences.html', {
-  title: "Appartements et suites vue mer à Tanger · Le Tanger", current: 'residences.html',
+  title: "Appartements et suites vue mer à Tanger · Le Tanger", current: 'residences.html', css: `explorer.css?v=${VER.xpCss}`, js: `explorer.js?v=${VER.xp}`,
   desc: 'Penthouses, appartements, suites et studio avec vue mer, vue jardin ou piscine privée à Tanger.',
   body: () => `
-${pageHero({ media: 'drone-pool', alt: 'La résidence et sa piscine vues du ciel', eyebrow: 'Nos résidences', title: 'Choisissez <em>votre vue.</em>', lead: "Des appartements entièrement équipés et le service d'un hôtel : ménage quotidien, accueil attentif, deux piscines à débordement." })}
-<section class="sec">
+<section class="phero xp" data-explorer>
+  <div class="phero-copy">
+    <p class="eyebrow">Nos résidences</p>
+    <h1 class="display d-l">Choisissez <em>votre vue.</em></h1>
+    <p class="lead">Entrez dans un pavillon, puis dans votre logement.</p>
+    <button class="btn btn-primary" data-fly>Survoler la résidence</button>
+    <a class="xp-down" href="#logements">Glissez vers le bas pour voir les appartements <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+  </div>
+</section>
+<section class="sec" id="logements">
   <div class="wrap">
+    <p class="lead xp-intro">Des appartements entièrement équipés et le service d'un hôtel : ménage quotidien, accueil attentif, deux piscines à débordement.</p>
     <div class="filters" role="group" aria-label="Filtrer les résidences">
       <button data-filter="all" aria-pressed="true">Toutes</button>
       <button data-filter="privee" aria-pressed="false">Piscine privée</button>
@@ -522,7 +533,7 @@ rooms.forEach((r, i) => {
   const next = rooms[(i + 1) % rooms.length], prev = rooms[(i - 1 + rooms.length) % rooms.length];
   const layoutCls = ['g-wide', 'g-2', 'g-3', 'g-3', 'g-2', 'g-2', 'g-2', 'g-wide'];
   page(`residences/${r.slug}.html`, {
-    title: `${r.seo} · Le Tanger`, current: 'residences.html', ogImg: r.imgs[0],
+    title: `${r.seo} · Le Tanger`, current: 'residences.html', css: `room.css?v=${VER.room}`, ogImg: r.imgs[0],
     desc: `${r.seo}, ${r.surface} m², ${r.guests.toLowerCase()} personnes. ${r.hook}`,
     body: () => `
 ${pageHero({ media: r.hero || r.imgs[0], alt: roomPlain(r), eyebrow: `<a href="${P}residences.html" style="text-decoration:none">Résidences</a> / ${r.surface} m²`, title: roomName(r), lead: r.hook })}

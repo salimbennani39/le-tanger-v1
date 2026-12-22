@@ -1,0 +1,4 @@
+/* room pages: the opening photo zooms in slowly, glides back and starts again */
+.phero-media img{transform-origin:55% 55%;will-change:transform;animation:roomzoom 24s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes roomzoom{0%,100%{transform:scale(1)}58%{transform:scale(1.16)}}
+@media(prefers-reduced-motion:reduce){.phero-media img{animation:none}}

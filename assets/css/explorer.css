@@ -1,0 +1,25 @@
+/* Résidences page: explorer hero (src/assets/js/explorer.js) */
+.phero.xp{height:94svh;overflow:clip}
+.phero.xp::after{display:none}
+.phero.xp .phero-copy{color:#FBF3E8;max-width:none;padding-bottom:clamp(26px,5vh,48px)}
+.phero.xp .eyebrow{margin-bottom:.7rem}
+.phero.xp .lead{margin:.7rem 0 0}
+.phero.xp .btn{margin-top:1.3rem;pointer-events:auto}
+@media(max-width:800px){.phero.xp .eyebrow,.phero.xp .lead{display:none}
+.phero.xp .phero-copy{padding-bottom:22px}
+.phero.xp h1{font-size:2.1rem}
+.phero.xp .btn{margin-top:.8rem}}
+.xp-intro{margin:0 0 clamp(28px,4vw,48px)}
+.wa{transition:opacity .3s}
+.xp-open .wa{opacity:0;pointer-events:none}
+.xp-down{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(26px,5vh,48px);display:flex;align-items:center;gap:.7em;padding:12px 6px;color:#FBF3E8;font-size:1.05rem;text-decoration:none;pointer-events:auto;white-space:nowrap}
+.xp-down svg{width:20px;height:20px;animation:xpdown 1.8s ease-in-out infinite}
+.xp-down:hover{text-decoration:underline;text-underline-offset:5px}
+@keyframes xpdown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media(max-width:1100px){.xp-down{position:static;transform:none;width:max-content;margin-top:.5rem;padding:10px 0 0}
+.phero.xp .phero-copy{padding-bottom:18px}}
+@media(max-width:480px){.xp-down{font-size:.95rem;margin-top:.2rem}
+.phero.xp .phero-copy{padding-bottom:30px}
+.phero.xp .btn{margin-top:.6rem}}
+@media(prefers-reduced-motion:reduce){.xp-down svg{animation:none}}
+#logements{scroll-margin-top:0}
