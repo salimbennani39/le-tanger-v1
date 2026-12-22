@@ -3,7 +3,7 @@ const host=document.querySelector('[data-explorer]');if(!host)return;
 const A=new URL('../',document.currentScript.src).href,flyBtn=host.querySelector('[data-fly]'),root=host.attachShadow({mode:'open'});
 const L=document.documentElement.lang.slice(0,2),DICT={"Vue d’ensemble": ["Overview", "Vista general"], "Vue d’ensemble de la résidence, avec ses trois pavillons": ["The whole residence, with its three pavilions", "Vista general de la residencia, con sus tres pabellones"], "Pavillon": ["Pavilion", "Pabellón"], "types de logement": ["types of accommodation", "tipos de alojamiento"], "Piscine": ["Pool", "Piscina"], "Penthouse": ["Penthouse", "Penthouse"], "Suite": ["Suite", "Suite"], "Studio": ["Studio", "Estudio"], "Appartement 1 chambre": ["One-bedroom apartment", "Apartamento de 1 dormitorio"], "Appartement 2 chambres": ["Two-bedroom apartment", "Apartamento de 2 dormitorios"], "Piscine privée": ["Private pool", "Piscina privada"], "Vue jardin": ["Garden view", "Vistas al jardín"], "Vue mer panoramique": ["Panoramic sea view", "Vistas panorámicas al mar"], "Vue mer": ["Sea view", "Vistas al mar"], "Vue piscine": ["Pool view", "Vistas a la piscina"], "Jusqu’à 4 personnes": ["Up to 4 guests", "Hasta 4 personas"], "2 personnes": ["2 guests", "2 personas"], "1 à 2 personnes": ["1 to 2 guests", "1 a 2 personas"], "2 à 3 personnes": ["2 to 3 guests", "2 a 3 personas"], "3 à 4 personnes": ["3 to 4 guests", "3 a 4 personas"], "Face à la grande piscine, au plus près de la mer.": ["Facing the large pool, closest to the sea.", "Frente a la gran piscina, lo más cerca del mar."], "Au cœur des jardins.": ["In the heart of the gardens.", "En el corazón de los jardines."], "Côté entrée, avec sa propre piscine à débordement.": ["By the entrance, with its own infinity pool.", "Junto a la entrada, con su propia piscina infinita."]},tr=s=>L==='fr'?s:(DICT[s]||(console.warn('explorer: no translation',s),[s,s]))[L==='es'?1:0];
 root.innerHTML=`<style>
-:host{--paper:#f8f3ea;--ink:#2a211a;--soft:#6b5d50;--line:#ddd1c0;--clay:#a84c2a;--ease:cubic-bezier(.7,0,.2,1)}
+:host{--paper:#f3e9da;--cream:#eadcc8;--ink:#2a211a;--soft:#6b5d50;--line:#ddd1c0;--clay:#a84c2a;--ease:cubic-bezier(.7,0,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 .x{position:absolute;inset:0;font-family:Jost,system-ui,sans-serif;font-size:16px;line-height:1.3;color:var(--ink);background:#b7a894}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -19,11 +19,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .title{position:absolute;left:0;right:0;bottom:0;pointer-events:none;transition:opacity .5s}
 
-.pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:40px;background:var(--paper);box-shadow:0 6px 22px rgba(30,18,8,.35);white-space:nowrap;text-align:left;transition:opacity .4s,background .3s,color .3s}
+.pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:40px;background:var(--cream);box-shadow:0 6px 22px rgba(30,18,8,.35);white-space:nowrap;text-align:left;transition:opacity .4s,background .3s,color .3s}
 .pin b{width:38px;height:38px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:400;font-size:19px}
 .pin span{font-size:16px;line-height:1.15}
 .pin small{display:block;font-size:13px;color:var(--soft)}
-.pin:hover{background:#fff}
+.pin:hover{background:var(--paper)}
 
 
 /* film du pavillon */
@@ -55,8 +55,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card em{display:block;font-style:normal;color:var(--clay);font-size:15px;margin-top:2px}
 .card small{display:block;color:var(--soft);font-size:14px;margin-top:7px}
 
-.back{position:absolute;z-index:5;left:clamp(20px,5vw,72px);top:24px;padding:11px 20px;border-radius:40px;background:var(--paper);color:var(--ink);font-size:15px;box-shadow:0 4px 16px rgba(30,18,8,.25)}
-.back:hover{background:#fff}
+.back{position:absolute;z-index:5;left:clamp(20px,5vw,72px);top:24px;padding:11px 20px;border-radius:40px;background:var(--cream);color:var(--ink);font-size:15px;box-shadow:0 4px 16px rgba(30,18,8,.25)}
+.back:hover{background:var(--paper)}
 .stage>.back{opacity:0;visibility:hidden;transition:opacity .4s}
 .x.pav .stage>.back{opacity:1;visibility:visible}
 
@@ -108,8 +108,10 @@ const PAVS=[
 Object.values(UNITS).forEach(u=>['t','s','g'].forEach(k=>u[k]=tr(u[k])));PAVS.forEach(p=>p.note=tr(p.note));
 const W=2000,H=1632,world=$('world'),body=root.querySelector('.x'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let pav=null,timer;
-// lighter films on phones; a film that is closed stops downloading
-const mob=()=>Math.min(innerWidth,innerHeight)<700?'-m':'';
+// upright, lighter films on phones; a film that is closed stops downloading
+// change FV when a film is replaced, so browsers do not keep the old one
+const FV='?v=2';
+const mob=()=>innerWidth<700&&innerWidth<innerHeight?'-m':'';
 const drop=()=>setTimeout(()=>{if(body.classList.contains('pav'))return;const v=$('film').querySelector('video');if(v){v.removeAttribute('src');v.load()}},400);
 
 // n = largeur de photo visible à l'écran ; la photo couvre toujours tout l'écran
@@ -136,7 +138,7 @@ PAVS.forEach(p=>{
 function enter(p){
   if(pav||body.classList.contains('pav'))return;
   scrollTo({top:0,behavior:calm?'auto':'smooth'});clearTimeout(timer);body.classList.remove('tour','rising');pav=p;world.classList.add('move');body.classList.add('diving');layout();
-  $('film').innerHTML=p.film?`<video muted playsinline preload="auto" poster="${p.film}.jpg" src="${p.film}${mob()}.mp4"></video>`:`<img src="${p.photo}" alt="">`;
+  $('film').innerHTML=p.film?`<video muted playsinline preload="auto" poster="${p.film}.jpg${FV}" src="${p.film}${mob()}.mp4${FV}"></video>`:`<img src="${p.photo}" alt="">`;
   $('pName').textContent=`${tr('Pavillon')} ${p.n}`;$('pNote').textContent=p.note;
   $('rail').replaceChildren(...p.u.map(k=>{const u=UNITS[k],b=document.createElement('a');b.className='card';b.href=`residences/${k}.html`;
     b.innerHTML=`<img src="${img(u.i)}" alt=""><div><strong>${u.t}</strong><em>${u.s}</em><small>${u.m} m² · ${u.g}</small></div>`; return b}));
@@ -148,7 +150,7 @@ function enter(p){
 function fly(){
   if(pav)return;
   scrollTo({top:0,behavior:calm?'auto':'smooth'});
-  $('film').innerHTML='<video autoplay muted playsinline poster="'+A+'explorer/survol.jpg" src="'+A+'explorer/survol'+mob()+'.mp4"></video>';
+  $('film').innerHTML='<video autoplay muted playsinline poster="'+A+'explorer/survol.jpg'+FV+'" src="'+A+'explorer/survol'+mob()+'.mp4'+FV+'"></video>';
   $('film').firstChild.onended=leave;
   body.classList.add('pav','tour');$('out').focus({preventScroll:true});
 }
@@ -164,7 +166,7 @@ new ResizeObserver(layout).observe(host);layout();document.fonts?.ready.then(lay
 // the floating WhatsApp button leaves room for the cards while a pavilion is open
 new MutationObserver(()=>document.body.classList.toggle('xp-open',body.classList.contains('diving')||body.classList.contains('pav'))).observe(body,{attributes:true,attributeFilter:['class']});
 // photos des pavillons et des cartes chargées d'avance, pour qu'un clic réponde tout de suite
-const warm=()=>PAVS.forEach(p=>[p.photo||p.film+'.jpg',...p.u.map(k=>img(UNITS[k].i))].forEach(src=>{const i=new Image;i.src=src;i.decode?.().catch(()=>{});(warm.keep??=[]).push(i)}));
+const warm=()=>PAVS.forEach(p=>[p.photo||p.film+'.jpg'+FV,...p.u.map(k=>img(UNITS[k].i))].forEach(src=>{const i=new Image;i.src=src;i.decode?.().catch(()=>{});(warm.keep??=[]).push(i)}));
 document.readyState==='complete'?warm():addEventListener('load',warm);
 host.querySelector('.xp-down').onclick=e=>{e.preventDefault();document.querySelector('#logements').scrollIntoView({behavior:calm?'auto':'smooth'})};
 })();
