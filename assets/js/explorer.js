@@ -108,6 +108,9 @@ const PAVS=[
 Object.values(UNITS).forEach(u=>['t','s','g'].forEach(k=>u[k]=tr(u[k])));PAVS.forEach(p=>p.note=tr(p.note));
 const W=2000,H=1632,world=$('world'),body=root.querySelector('.x'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let pav=null,timer;
+// lighter films on phones; a film that is closed stops downloading
+const mob=()=>Math.min(innerWidth,innerHeight)<700?'-m':'';
+const drop=()=>setTimeout(()=>{if(body.classList.contains('pav'))return;const v=$('film').querySelector('video');if(v){v.removeAttribute('src');v.load()}},400);
 
 // n = largeur de photo visible à l'écran ; la photo couvre toujours tout l'écran
 function view(f,n){
@@ -133,7 +136,7 @@ PAVS.forEach(p=>{
 function enter(p){
   if(pav||body.classList.contains('pav'))return;
   scrollTo({top:0,behavior:calm?'auto':'smooth'});clearTimeout(timer);body.classList.remove('tour','rising');pav=p;world.classList.add('move');body.classList.add('diving');layout();
-  $('film').innerHTML=p.film?`<video muted playsinline preload="auto" poster="${p.film}.jpg" src="${p.film}.mp4"></video>`:`<img src="${p.photo}" alt="">`;
+  $('film').innerHTML=p.film?`<video muted playsinline preload="auto" poster="${p.film}.jpg" src="${p.film}${mob()}.mp4"></video>`:`<img src="${p.photo}" alt="">`;
   $('pName').textContent=`${tr('Pavillon')} ${p.n}`;$('pNote').textContent=p.note;
   $('rail').replaceChildren(...p.u.map(k=>{const u=UNITS[k],b=document.createElement('a');b.className='card';b.href=`residences/${k}.html`;
     b.innerHTML=`<img src="${img(u.i)}" alt=""><div><strong>${u.t}</strong><em>${u.s}</em><small>${u.m} m² · ${u.g}</small></div>`; return b}));
@@ -145,14 +148,14 @@ function enter(p){
 function fly(){
   if(pav)return;
   scrollTo({top:0,behavior:calm?'auto':'smooth'});
-  $('film').innerHTML='<video autoplay muted playsinline src="'+A+'explorer/survol.mp4"></video>';
+  $('film').innerHTML='<video autoplay muted playsinline poster="'+A+'explorer/survol.jpg" src="'+A+'explorer/survol'+mob()+'.mp4"></video>';
   $('film').firstChild.onended=leave;
   body.classList.add('pav','tour');$('out').focus({preventScroll:true});
 }
 function leave(){
-  if(!pav){if(!body.classList.contains('pav'))return;body.classList.add('rising');body.classList.remove('pav');$('film').querySelector('video').pause();timer=setTimeout(()=>body.classList.remove('rising'),calm?0:380);setTimeout(()=>{if(!body.classList.contains('pav'))body.classList.remove('tour')},calm?0:350);flyBtn.focus({preventScroll:true});return}
+  if(!pav){if(!body.classList.contains('pav'))return;body.classList.add('rising');body.classList.remove('pav');$('film').querySelector('video').pause();drop();timer=setTimeout(()=>body.classList.remove('rising'),calm?0:380);setTimeout(()=>{if(!body.classList.contains('pav'))body.classList.remove('tour')},calm?0:350);flyBtn.focus({preventScroll:true});return}
   clearTimeout(timer);const p=pav;pav=null;body.classList.add('rising');body.classList.remove('pav','diving');layout();
-  $('film').querySelector('video')?.pause();p.zone.classList.remove('on');
+  $('film').querySelector('video')?.pause();drop();p.zone.classList.remove('on');
   timer=setTimeout(()=>{world.classList.remove('move');body.classList.remove('rising');if(!body.classList.contains('pav'))p.pin.focus({preventScroll:true});p.zone.classList.remove('on')},calm?0:640);
 }
 flyBtn.onclick=fly;$('out').onclick=leave;
