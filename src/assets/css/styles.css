@@ -714,6 +714,7 @@ body{font-weight:400;letter-spacing:.005em}
 .post h2{font-family:var(--f-display);font-weight:300;font-size:clamp(1.5rem,2.4vw,2rem);margin:0 0 14px}
 .post section p{color:var(--fg-soft);line-height:1.8;margin:0 0 14px;font-size:1.05rem}
 .post-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:clamp(32px,4vw,48px)}
+.post-links{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:clamp(28px,4vw,40px)}
 .post-faq details{border-top:1px solid var(--rule);padding:16px 0}
 .post-faq details:last-child{border-bottom:1px solid var(--rule)}
 .post-faq summary{cursor:pointer;font-size:1.05rem;list-style:none}

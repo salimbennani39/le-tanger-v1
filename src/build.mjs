@@ -538,6 +538,21 @@ rooms.forEach((r, i) => {
   const layoutCls = ['g-wide', 'g-2', 'g-3', 'g-3', 'g-2', 'g-2', 'g-2', 'g-wide'];
   page(`residences/${r.slug}.html`, {
     title: `${r.seo} · Le Tanger`, current: 'residences.html', css: `room.css?v=${VER.room}`, ogImg: r.imgs[0],
+    /* what search engines read about this room; it only repeats what the page shows */
+    ld: (tr, l) => {
+      const base = `https://letanger.com/${l.dir}`, url = `${base}residences/${r.slug}.html`;
+      return { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'HotelRoom', '@id': `${url}#room`, name: tr(roomPlain(r)), description: tr(r.hook), url,
+          image: r.imgs.map(n => `https://letanger.com/assets/img/${n}-2400.webp`),
+          floorSize: { '@type': 'QuantitativeValue', value: r.surface, unitCode: 'MTK' },
+          occupancy: { '@type': 'QuantitativeValue', maxValue: +r.guests.match(/\d+/g).pop(), unitCode: 'C62' },
+          numberOfBedrooms: r.bedrooms, numberOfBathroomsTotal: r.baths,
+          bed: tr(`Literie : ${r.beds}.`).replace(/^[^:]*:\s*|\.$/g, ''),
+          amenityFeature: r.amen.map(a => ({ '@type': 'LocationFeatureSpecification', name: tr(a), value: true })),
+          containedInPlace: { '@type': 'Hotel', name: site.full, url: 'https://letanger.com' } },
+        { '@type': 'BreadcrumbList', itemListElement: [[tr('Accueil'), base], [tr('Résidences'), `${base}residences.html`], [tr(roomPlain(r)), url]].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })) },
+      ] };
+    },
     desc: `${r.seo}, ${r.surface} m², ${r.guests.toLowerCase()} personnes. ${r.hook}`,
     body: () => `
 ${pageHero({ media: r.hero || r.imgs[0], alt: roomPlain(r), eyebrow: `<a href="${P}residences.html" style="text-decoration:none">Résidences</a> / ${r.surface} m²`, title: roomName(r), lead: r.hook })}
@@ -942,6 +957,7 @@ posts.forEach(p => page(`journal/${p.slug}.html`, {
 <div class="wrap post-wrap">
   <aside class="post-facts"><p class="eyebrow">En bref</p><dl>${p.facts.map(([k, v]) => `<div><dt>${k[0]}</dt><dd>${v[0]}</dd></div>`).join('')}</dl></aside>
   ${p.sections.map(([h, paras]) => `<section><h2>${h[0]}</h2>${paras.map(x => `<p>${x[0]}</p>`).join('')}</section>`).join('')}
+  ${p.links ? `<p class="post-links">${p.links.map(([h, t]) => `<a href="${P}${h}">${t[0]}</a>`).join(' ')}</p>` : ''}
   <div class="post-cta">${book()}<a class="btn btn-ghost" href="${site.whatsapp}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
   <section class="post-faq"><h2>Questions fréquentes</h2>${p.faq.map(([q, a]) => `<details><summary>${q[0]}</summary><p>${a[0]}</p></details>`).join('')}</section>
   <p class="muted post-src"><span>Sources :</span> <span>${p.sources}</span></p>
@@ -1067,7 +1083,7 @@ for (const p of pages) {
     const out = join(ROOT, l.dir, p.path);
     mkdirSync(dirname(out), { recursive: true });
     const tr = t => (l.dict && l.dict[t.replace(/\s+/g, ' ').trim()]) || t;
-    const ld = p.ld ? `<script type="application/ld+json">${JSON.stringify(p.ld(tr)).replace(/</g, '\\u003c')}</script>` : '';
+    const ld = p.ld ? `<script type="application/ld+json">${JSON.stringify(p.ld(tr, l)).replace(/</g, '\\u003c')}</script>` : '';
     writeFileSync(out, langSwitch(l.dict ? toLang(html, l, missing[l.code]) : html, p.path, l).replaceAll('__LANGDIR__', l.dir).replace('<!--ld-->', ld));
   }
 }

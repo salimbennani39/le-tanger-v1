@@ -3,6 +3,116 @@
 
 export const posts = [
   {
+    slug: 'tanger-en-2-jours',
+    date: '2026-12-22',
+    dateText: ['22 décembre 2026', '22 December 2026', '22 de diciembre de 2026'],
+    img: 'drone-sea-2',
+    imgAlt: ['Le Tanger face au détroit, la côte espagnole à l’horizon', 'Le Tanger facing the Strait, with the Spanish coast on the horizon', 'Le Tanger frente al Estrecho, con la costa española en el horizonte'],
+    tag: ['Week-end', 'Short break', 'Escapada'],
+    title: [
+      'Visiter Tanger en 2 jours : que faire, itinéraire et où dormir',
+      'Tangier day trip from Spain: why you should stay one night',
+      'Qué ver en Tánger en 2 días desde Tarifa y dónde dormir',
+    ],
+    desc: [
+      'Que faire à Tanger en 2 jours : la médina et la kasbah le premier jour, le cap Spartel et les grottes d’Hercule le lendemain. Itinéraire, bateau et conseils.',
+      'Planning a Tangier day trip from Spain? Which ferry to take from Tarifa, what to see in two days and where to stay if you sleep over for one night.',
+      'Qué ver en Tánger en 2 días cruzando desde Tarifa: medina y kasbah el primer día, cabo Espartel y grutas de Hércules el segundo. Ferry, pasaporte y consejos.',
+    ],
+    lead: [
+      'Que faire à Tanger en 2 jours ? Deux jours et une nuit suffisent pour découvrir la ville sans courir : la vieille ville et la kasbah le premier jour, la côte atlantique le lendemain. Voici un itinéraire simple, que vous arriviez d’Andalousie ou d’ailleurs.',
+      'Is a Tangier day trip from Spain worth it? Yes, but most people see the city in an afternoon, then hurry back to the port. Stay one night and you get the best of it: the medina once the day groups have gone, and the Atlantic coast the next morning.',
+      '¿Qué ver en Tánger en 2 días? Más de lo que permite una excursión. Muchos cruzan por la mañana y vuelven por la tarde, con la medina vista a toda prisa. Con una sola noche cambia todo: un atardecer frente al Estrecho, la cena sin mirar el reloj y una mañana entera para la costa atlántica.',
+    ],
+    facts: [
+      [['Durée idéale', 'Ideal length', 'Duración ideal'], ['2 jours, 1 nuit', '2 days, 1 night', '2 días, 1 noche']],
+      [['Jour 1', 'Day 1', 'Día 1'], ['Médina, kasbah, café Hafa', 'Medina, kasbah, Café Hafa', 'Medina, kasbah, café Hafa']],
+      [['Jour 2', 'Day 2', 'Día 2'], ['Cap Spartel, grottes d’Hercule', 'Cape Spartel, Caves of Hercules', 'Cabo Espartel, grutas de Hércules']],
+      [['Port le plus pratique', 'Handiest port', 'Puerto más práctico'], ['Tanger Ville', 'Tanger Ville', 'Tánger Ville']],
+    ],
+    sections: [
+      [['Une nuit sur place, ou l’aller-retour dans la journée ?', 'Day trip or overnight stay?', '¿Excursión de un día o dormir en Tánger?'], [
+        ['L’excursion d’une journée laisse surtout le temps de voir la médina, souvent en groupe et au pas de course. C’est une belle introduction, mais Tanger est une ville du soir : la lumière tombe sur le détroit, les terrasses se remplissent et les ruelles retrouvent leur calme.',
+          'A day trip gives you a taste of the medina, usually in a group and against the clock. It is a fair introduction, but Tangier is an evening city: the light drops over the Strait, the terraces fill up and the lanes grow quiet.',
+          'La excursión de un día permite asomarse a la medina, casi siempre en grupo y con hora de vuelta. Está bien para un primer contacto, pero Tánger es una ciudad de tarde y noche: cae la luz sobre el Estrecho, se llenan las terrazas y las callejuelas se calman.'],
+        ['En dormant sur place, vous gagnez une soirée et une matinée. Assez pour ajouter le cap Spartel et les grottes d’Hercule, à l’ouest de la ville, sans rien sacrifier.',
+          'Sleeping here gives you an evening and a morning more. That is enough to add Cape Spartel and the Caves of Hercules, west of the city, without cutting anything out.',
+          'Si duermes aquí, ganas una noche y una mañana. Lo justo para añadir el cabo Espartel y las grutas de Hércules, al oeste de la ciudad, sin renunciar a nada.'],
+      ]],
+      [['Comment aller à Tanger depuis l’Espagne', 'How to get to Tangier from Spain', 'Cómo ir de Tarifa a Tánger en ferry'], [
+        ['Depuis l’Espagne, le plus simple est le bateau de Tarifa à Tanger Ville, assuré par Baleària et AML : vous débarquez au pied de la vieille ville. Vérifiez bien le port d’arrivée au moment de réserver, car beaucoup de bateaux partis d’Algésiras vont à Tanger Med, un autre port, loin du centre.',
+          'From Spain, the simplest way over is the Tarifa to Tanger Ville ferry, run by Baleària and AML: you step off right below the old town. Check the arrival port before you book, because many boats from Algeciras go to Tanger Med, a different port well outside the city.',
+          'Lo más cómodo es el ferry de Tarifa a Tánger Ville, que operan Baleària y AML: desembarcas al pie de la ciudad vieja. Fíjate bien en el puerto de llegada al reservar, porque muchos barcos que salen de Algeciras van a Tánger Med, otro puerto que queda lejos del centro.'],
+        ['Les horaires changent selon la saison et la traversée dépend de la météo : consultez la compagnie avant de partir. On vient aussi à Tanger en avion, par l’aéroport Ibn Battouta, ou en train à grande vitesse depuis Casablanca et Rabat.',
+          'Timetables change with the seasons and crossings depend on the weather, so check with the ferry company before you set off. From Málaga or Seville, travel to Tarifa first. You can also fly into Tangier Ibn Battouta airport.',
+          'Los horarios cambian según la temporada y el viento del Estrecho puede alterar las salidas: consulta con la naviera antes de salir. Si vienes de Málaga, Sevilla o Cádiz, llega a Tarifa con margen para el control de pasaportes.'],
+        ['Côté papiers, le passeport est obligatoire pour les Français : la carte d’identité seule ne suffit plus. Il doit être valable pendant tout le séjour.',
+          'You need a passport, so check the entry rules for your nationality with your own government. If you hold a UK or US passport, allow extra time on the way back into Spain: the EU’s new entry checks (EES) apply to travellers from outside the EU.',
+          'Necesitas el pasaporte: el DNI no sirve para entrar en Marruecos. El Ministerio de Asuntos Exteriores pide una validez superior a seis meses. Para hacer turismo, los españoles no necesitan visado.'],
+      ]],
+      [['Que faire à Tanger le jour 1 : médina, kasbah et café Hafa', 'What to see in Tangier on day 1: medina, kasbah and Café Hafa', 'Qué ver en Tánger el día 1: medina, kasbah y café Hafa'], [
+        ['Commencez au Grand Socco, la place qui ouvre sur la médina. Le Cinéma Rif, devenu la Cinémathèque de Tanger, y a son café : une bonne première halte. Descendez ensuite vers le Petit Socco, en vous laissant un peu perdre.',
+          'Start at the Grand Socco, the square at the edge of the medina. Cinéma Rif, now home to the Tangier Cinémathèque, has a café there and makes a good first stop. Then walk down to the Petit Socco and let yourself get a little lost.',
+          'Empieza en el Gran Zoco, la plaza que da entrada a la medina. Allí está el Cinéma Rif, hoy Cinemateca de Tánger, con su café: buena primera parada. Después baja hacia el Zoco Chico y piérdete un poco.'],
+        ['Tout près, la Légation américaine rappelle que Tanger a longtemps été une ville de diplomates et d’écrivains : une aile y est consacrée à Paul Bowles. Elle est fermée le dimanche.',
+          'Nearby, the American Legation tells the story of Tangier as a city of diplomats and writers. The United States has had a mission here since 1821, and one wing is devoted to the author Paul Bowles. It is closed on Sundays.',
+          'Muy cerca, la Legación Americana recuerda que Tánger fue durante mucho tiempo una ciudad de diplomáticos y escritores: tiene un ala dedicada a Paul Bowles. Cierra los domingos.'],
+        ['Montez enfin à la kasbah, sur les hauteurs. Son musée, installé dans l’ancien palais du sultan, raconte l’histoire de la région autour d’un jardin andalou. Il est fermé le mardi. Terminez au café Hafa, ouvert en 1921, pour un thé à la menthe sur ses terrasses au-dessus de la mer.',
+          'Then climb to the kasbah, at the top of the old town. Its museum, in the former sultan’s palace, covers the history of the region around an Andalusian garden. It is closed on Tuesdays. Finish at Café Hafa, open since 1921, with a mint tea on its terraces above the sea.',
+          'Por último, sube a la kasbah, en lo alto. Su museo, en el antiguo palacio del sultán, recorre la historia de la región en torno a un jardín andalusí. Cierra los martes. Termina en el café Hafa, abierto en 1921, con un té a la menta en sus terrazas sobre el mar.'],
+      ]],
+      [['Que faire à Tanger le soir', 'What to do in Tangier in the evening', 'Qué hacer en Tánger por la noche'], [
+        ['Dînez au port ou dans la médina, puis rentrez au calme. À Le Tanger, un salon de pierre entoure un foyer au bord de la piscine : nous l’allumons à la demande, toute l’année. C’est le moment que l’excursion d’une journée ne vous donnera jamais.',
+          'Have dinner by the port or in the medina, then come back to some quiet. At Le Tanger, a sunken stone lounge surrounds a fire pit beside the pool, and we light it on request all year round. No day trip will give you that.',
+          'Cena en el puerto o en la medina y vuelve a la calma. En Le Tanger, un salón de piedra rodea un fuego junto a la piscina: lo encendemos a petición, todo el año. Eso no lo da ninguna excursión de un día.'],
+      ]],
+      [['Que voir à Tanger le jour 2 : cap Spartel et grottes d’Hercule', 'Day 2: Cape Spartel and the Caves of Hercules', 'Qué ver el día 2: cabo Espartel y grutas de Hércules'], [
+        ['Le matin, partez vers l’ouest. Le cap Spartel, à environ 14 km de Tanger, marque la pointe où la Méditerranée rejoint l’Atlantique. Son phare veille sur le détroit depuis 1864.',
+          'In the morning, head west. Cape Spartel, about 14 km from Tangier, is where the Mediterranean meets the Atlantic. Its lighthouse has watched over the Strait since 1864.',
+          'Por la mañana, ve hacia el oeste. El cabo Espartel, a unos 14 km de Tánger, es el punto donde el Mediterráneo se encuentra con el Atlántico. Su faro vigila el Estrecho desde 1864.'],
+        ['Quelques kilomètres plus loin, les grottes d’Hercule s’ouvrent sur l’océan par une brèche dont la forme rappelle la carte de l’Afrique. Renseignez-vous sur les horaires avant de partir. Un chauffeur pour la demi-journée est le plus confortable, et notre conciergerie peut l’organiser.',
+          'A few kilometres further on, the Caves of Hercules open onto the ocean through a gap shaped like the map of Africa. Check the opening hours before you go. The most comfortable way is a driver for half a day, which our concierge can arrange.',
+          'Unos kilómetros más allá, las grutas de Hércules se abren al océano por un hueco que recuerda al mapa de África. Consulta el horario antes de ir. Lo más cómodo es un chófer para media jornada: nuestra conserjería puede organizarlo.'],
+        ['Gardez de la marge avant votre bateau ou votre avion. Et si vous avez un troisième jour, Asilah et Chefchaouen se visitent depuis Tanger.',
+          'Leave plenty of time before your ferry or flight. And if you have a third day, Asilah and Chefchaouen are both within reach of Tangier.',
+          'Deja margen antes del ferry de vuelta. Y si tienes un tercer día, Asilah y Chefchaouen se visitan desde Tánger.'],
+      ]],
+      [['Où dormir à Tanger : un hébergement avec vue mer', 'Where to stay in Tangier with a sea view', 'Dónde dormir en Tánger con vistas al mar'], [
+        ['Au cœur de la médina, vous serez à pied de tout. Si vous préférez l’espace, la mer et le silence, Le Tanger est une résidence hôtelière à M’nar, à environ 8 minutes du centre en voiture : appartements, suites et penthouses, certains avec piscine privée, et un parking gratuit.',
+          'Stay in the medina and everything is on foot. If you would rather have space, sea and silence, Le Tanger is a residence hotel in M’nar, about 8 minutes from the centre by car: apartments, suites and penthouses, some with a private pool, and free parking.',
+          'En la medina lo tendrás todo a pie. Si prefieres espacio, mar y silencio, Le Tanger es una residencia hotelera en M’nar, a unos 8 minutos del centro en coche: apartamentos, suites y áticos, algunos con piscina privada, y aparcamiento gratuito.'],
+        ['L’arrivée se fait à partir de 15h00 et le départ jusqu’à 12h00. Dites-nous comment vous arrivez : nous pouvons organiser votre transfert.',
+          'Check-in is from 3 pm and check-out is until 12 noon. Tell us how you are arriving and we can arrange your transfer.',
+          'La entrada es a partir de las 15:00 y la salida hasta las 12:00. Dinos cómo llegas y podemos organizar tu traslado. Para Semana Santa, del 21 al 28 de marzo de 2027, reserva con tiempo.'],
+      ]],
+    ],
+    links: [
+      ['residences.html', ['Appartements et suites vue mer à Tanger', 'Sea-view apartments and suites in Tangier', 'Apartamentos y suites con vistas al mar en Tánger']],
+      ['residences/penthouse-piscine-privee-pavillon-3.html', ['Penthouse avec piscine privée à Tanger', 'Penthouse with private pool in Tangier', 'Penthouse con piscina privada en Tánger']],
+      ['le-feu.html', ['Une soirée au coin du feu à Tanger', 'An evening by the fire in Tangier', 'Una noche junto al fuego en Tánger']],
+      ['conciergerie.html', ['Transferts et excursions à Tanger', 'Transfers and excursions in Tangier', 'Traslados y excursiones en Tánger']],
+    ],
+    faq: [
+      [['Deux jours suffisent-ils pour visiter Tanger ?', 'Is one night in Tangier enough?', '¿Bastan 2 días para ver Tánger?'],
+        ['Oui, pour la médina, la kasbah, le cap Spartel et les grottes d’Hercule. Avec un troisième jour, vous pouvez ajouter Asilah ou Chefchaouen.',
+          'Yes, for the medina, the kasbah, Cape Spartel and the Caves of Hercules. With a second night you can add Asilah or Chefchaouen.',
+          'Sí, para la medina, la kasbah, el cabo Espartel y las grutas de Hércules. Con un tercer día puedes añadir Asilah o Chefchaouen.']],
+      [['Quel port choisir, Tanger Ville ou Tanger Med ?', 'Tanger Ville or Tanger Med: which port?', '¿Qué puerto elijo, Tánger Ville o Tánger Med?'],
+        ['Tanger Ville pour un week-end : il est au pied de la médina. Tanger Med est loin du centre et demande un trajet en voiture ou en bus.',
+          'Tanger Ville for a short break: it sits right below the medina. Tanger Med is well outside the city, so you will need a car or a bus from there.',
+          'Tánger Ville para una escapada: está al pie de la medina. Tánger Med queda lejos del centro y tendrás que seguir en coche o en autobús.']],
+      [['Faut-il un passeport pour aller à Tanger ?', 'Do I need a passport for Tangier?', '¿Puedo ir a Tánger con el DNI?'],
+        ['Oui. Pour les Français, la carte nationale d’identité seule n’est plus acceptée. Consultez les conseils aux voyageurs officiels avant de partir.',
+          'Yes, even for one night. Check your government’s travel advice for how long it must be valid and whether you need a visa.',
+          'No. Hace falta el pasaporte, incluso para una excursión de un día. Consulta las recomendaciones de viaje de Exteriores antes de salir.']],
+      [['Comment rejoindre Le Tanger depuis le port ?', 'How do I get from the port to Le Tanger?', '¿Cómo llego a Le Tanger desde el puerto?'],
+        ['En taxi ou avec un transfert que nous organisons sur demande. Écrivez-nous sur WhatsApp avec votre heure d’arrivée.',
+          'By taxi, or with a transfer we arrange on request. Send us your arrival time on WhatsApp.',
+          'En taxi o con un traslado que organizamos a petición. Escríbenos por WhatsApp con tu hora de llegada.']],
+    ],
+    sources: 'Ferryhopper, France Diplomatie, Ministerio de Asuntos Exteriores, Le360, Barceló Guía de viajes, Vanupied, Wikipedia.',
+  },
+  {
     slug: 'eclipse-solaire-tanger-2027',
     date: '2026-12-13',
     dateText: ['13 décembre 2026', '13 December 2026', '13 de diciembre de 2026'],
@@ -119,6 +229,7 @@ export function postTexts() {
     p.facts.forEach(([k, v]) => out.push(k, v));
     p.sections.forEach(([h, paras]) => out.push(h, ...paras));
     p.faq.forEach(([q, a]) => out.push(q, a));
+    (p.links || []).forEach(([, t]) => out.push(t));
   }
   return out;
 }
