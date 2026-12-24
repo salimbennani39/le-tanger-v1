@@ -973,7 +973,7 @@ posts.forEach(p => page(`journal/${p.slug}.html`, {
 <div class="wrap post-img"><div class="frame" style="aspect-ratio:3/2">${img(p.img, p.imgAlt[0], { eager: true, sizes: '(max-width:1100px) 100vw, 1100px' })}</div></div>
 <div class="wrap post-wrap">
   <aside class="post-facts"><p class="eyebrow">En bref</p><dl>${p.facts.map(([k, v]) => `<div><dt>${k[0]}</dt><dd>${v[0]}</dd></div>`).join('')}</dl></aside>
-  ${p.sections.map(([h, paras]) => `<section><h2>${h[0]}</h2>${paras.map(x => `<p>${x[0]}</p>`).join('')}</section>`).join('')}
+  ${p.sections.map(([h, paras, ask]) => `<section><h2>${h[0]}</h2>${paras.map(x => `<p>${x[0]}</p>`).join('')}${ask ? `<div class="post-cta"><a class="btn btn-primary" href="${site.whatsapp}?text=${encodeURIComponent(`${ask.wa[0]}\nNombre de personnes :`)}" target="_blank" rel="noopener">${ask.label[0]}</a></div>` : ''}</section>`).join('')}
   ${p.links ? `<p class="post-links">${p.links.map(([h, t]) => `<a href="${P}${h}">${t[0]}</a>`).join(' ')}</p>` : ''}
   <div class="post-cta">${book()}<a class="btn btn-ghost" href="${stayWa()}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
   <section class="post-faq"><h2>Questions fréquentes</h2>${p.faq.map(([q, a]) => `<details><summary>${q[0]}</summary><p>${a[0]}</p></details>`).join('')}</section>

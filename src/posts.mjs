@@ -176,6 +176,15 @@ export const posts = [
           'The easiest plan is to arrive the day before, on 1 August, so you are ready early in the morning. Arriving by plane, ferry or train? We arrange your transfer on request.',
           'Lo más sencillo es llegar la víspera, el 1 de agosto, para estar listo a primera hora. ¿Llegas en avión, ferry o tren? Organizamos tu traslado bajo petición.'],
       ]],
+      [['Éclipse + Pool Day à Le Tanger', 'Eclipse + Pool Day at Le Tanger', 'Eclipse + Pool Day en Le Tanger'], [
+        ['Le 2 août, nous ouvrons la terrasse et les piscines pour vivre l’éclipse ensemble, avec lunettes certifiées, pâtisseries marocaines et boissons, un toast au moment de la totalité, puis la piscine jusqu’au coucher du soleil.',
+          'On 2 August, we open the terrace and the pools to share the eclipse: certified glasses, Moroccan pastries and drinks, a toast at totality, then the pool until sunset.',
+          'El 2 de agosto abrimos la terraza y las piscinas para vivir el eclipse juntos: gafas certificadas, dulces marroquíes y bebidas, un brindis en el momento de la totalidad y, después, piscina hasta la puesta de sol.'],
+        ['Une matinée rare, sur réservation. Écrivez-nous : notre équipe vous répond personnellement et s’occupe de tout, du tarif à votre place au bord de l’eau.',
+          'A rare morning, by reservation. Write to us: our team replies to you personally and takes care of everything, from the price to your place by the water.',
+          'Una mañana única, con reserva. Escríbenos: nuestro equipo te responde personalmente y se ocupa de todo, desde el precio hasta tu sitio junto al agua.'],
+      ], { wa: ['Bonjour, je souhaite réserver ma place pour l’Éclipse + Pool Day du 2 août 2027.', 'Hello, I would like to reserve my place for the Eclipse + Pool Day on 2 August 2027.', 'Hola, me gustaría reservar mi plaza para el Eclipse + Pool Day del 2 de agosto de 2027.'],
+        label: ['Réserver ma place', 'Reserve my place', 'Reservar mi plaza'] }],
       [['Séjourner à Le Tanger pour l’éclipse', 'Staying at Le Tanger for the eclipse', 'Alojarse en Le Tanger para el eclipse'], [
         ['Le Tanger est une résidence hôtelière face au détroit, à environ 8 minutes de Tanger. Appartements, suites et penthouses, certains avec piscine privée : de quoi vivre l’éclipse en petit comité, puis prolonger la journée au bord de l’eau.',
           'Le Tanger is a residence hotel facing the Strait, about 8 minutes from Tangier. Apartments, suites and penthouses, some with a private pool: a place to share the eclipse with the people you choose, then spend the rest of the day by the water.',
@@ -227,7 +236,7 @@ export function postTexts() {
     out.push(p.dateText, p.imgAlt, p.tag, p.title, p.desc, p.lead);
     out.push([`${p.title[0]} · Le Tanger`, `${p.title[1]} · Le Tanger`, `${p.title[2]} · Le Tanger`]);
     p.facts.forEach(([k, v]) => out.push(k, v));
-    p.sections.forEach(([h, paras]) => out.push(h, ...paras));
+    p.sections.forEach(([h, paras, ask]) => out.push(h, ...paras, ...(ask ? [ask.wa, ask.label] : [])));
     p.faq.forEach(([q, a]) => out.push(q, a));
     (p.links || []).forEach(([, t]) => out.push(t));
   }
