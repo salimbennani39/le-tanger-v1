@@ -15,7 +15,7 @@ for (const [fr, en_, es_] of postTexts()) { const k = fr.replace(/\s+/g, ' ').tr
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* cache-busting: a new version tag whenever the CSS or JS changes, so browsers never show an old stylesheet */
 const hash8 = f => createHash('md5').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8);
-const VER = { css: hash8('src/assets/css/styles.css'), js: hash8('src/assets/js/main.js'), vid: hash8('assets/video/hero-film.mp4'), xp: hash8('src/assets/js/explorer.js'), xpCss: hash8('src/assets/css/explorer.css'), room: hash8('src/assets/css/room.css') };
+const VER = { css: hash8('src/assets/css/styles.css'), js: hash8('src/assets/js/main.js'), vid: hash8('assets/video/hero-film.mp4'), vidM: hash8('assets/video/hero-film-m.mp4'), xp: hash8('src/assets/js/explorer.js'), xpCss: hash8('src/assets/css/explorer.css'), room: hash8('src/assets/css/room.css') };
 const LOGO = readFileSync(join(ROOT, 'src/logo-inline.svg'), 'utf8');
 cpSync(join(ROOT, 'src/assets/css'), join(ROOT, 'assets/css'), { recursive: true });
 cpSync(join(ROOT, 'src/assets/js'), join(ROOT, 'assets/js'), { recursive: true });
@@ -135,6 +135,17 @@ ${html}
 </main>
 ${footer()}
 <a class="wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${icon.wa}</a>
+${cta ? '' : `<div class="mbar"><a class="mbar-wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${icon.wa}</a><button type="button" class="mbar-d" data-book><small>Vos dates</small><span data-book-dates>Choisir</span></button>${book()}</div>
+<dialog class="bk ground-paper" aria-label="Choisir vos dates">
+  <div class="bk-top"><h2>Vos dates</h2><button type="button" class="bk-x" aria-label="Fermer">×</button></div>
+  <form class="bookbar" data-bk>
+    <label>Arrivée<input type="date" name="in"></label>
+    <label>Départ<input type="date" name="out"></label>
+    <label>Adultes<select name="adults">${[1, 2, 3, 4, 5, 6].map(n => `<option${n === 2 ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label>Enfants<select name="children">${[0, 1, 2, 3, 4].map(n => `<option>${n}</option>`).join('')}</select></label>
+    <button class="btn btn-primary" type="submit">Voir les disponibilités</button>
+  </form>
+</dialog>`}
 ${tones ? '<div class="sun" aria-hidden="true"><div class="clip"><div class="disc"></div></div><div class="hz"></div><div class="t">après-midi</div></div>' : ''}
 <div class="lb" role="dialog" aria-modal="true" aria-label="Galerie"><button class="lb-x" aria-label="Fermer">×</button><button class="lb-p" aria-label="Photo précédente">${icon.left}</button><img alt=""><button class="lb-n" aria-label="Photo suivante">${icon.arrow}</button></div>
 <script src="${P}assets/js/main.js?v=${VER.js}" defer></script>${js ? `
@@ -300,9 +311,9 @@ page('index.html', {
 <section class="hero" data-tone-section="day">
   <div class="hero-media">
     <video data-auto autoplay muted loop playsinline preload="none" poster="${P}assets/video/hero-film-poster.jpg?v=${VER.vid}">
-      <source data-src="${P}assets/video/hero-film-m-av1.mp4?v=${VER.vid}" type='video/mp4; codecs="av01.0.05M.08"' media="(max-width: 700px)">
-      <source data-src="${P}assets/video/hero-film-m-hevc.mp4?v=${VER.vid}" type='video/mp4; codecs="hvc1"' media="(max-width: 700px)">
-      <source data-src="${P}assets/video/hero-film-m.mp4?v=${VER.vid}" type="video/mp4" media="(max-width: 700px)">
+      <source data-src="${P}assets/video/hero-film-m-av1.mp4?v=${VER.vidM}" type='video/mp4; codecs="av01.0.05M.08"' media="(max-width: 700px), (max-width: 860px) and (orientation: portrait)">
+      <source data-src="${P}assets/video/hero-film-m-hevc.mp4?v=${VER.vidM}" type='video/mp4; codecs="hvc1"' media="(max-width: 700px), (max-width: 860px) and (orientation: portrait)">
+      <source data-src="${P}assets/video/hero-film-m.mp4?v=${VER.vidM}" type="video/mp4" media="(max-width: 700px), (max-width: 860px) and (orientation: portrait)">
       <source data-src="${P}assets/video/hero-film-av1.mp4?v=${VER.vid}" type='video/mp4; codecs="av01.0.05M.08"'>
       <source data-src="${P}assets/video/hero-film-hevc.mp4?v=${VER.vid}" type='video/mp4; codecs="hvc1"'>
       <source data-src="${P}assets/video/hero-film.mp4?v=${VER.vid}" type="video/mp4">

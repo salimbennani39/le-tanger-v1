@@ -237,6 +237,41 @@ p{text-wrap:pretty;max-width:62ch}
 .wa:hover{transform:translateY(-2px)}
 .wa svg{width:26px;height:26px}
 
+/* booking: dates first, then the booking page */
+.bk{width:min(620px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:26px 28px 28px;border:0;border-radius:var(--r);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 80px -20px rgba(21,16,12,.5)}
+.bk::backdrop{background:rgba(21,16,12,.6)}
+.bk[open]{animation:dpUp .32s var(--ease)}
+html:has(.bk[open]){overflow:hidden}
+.bk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.bk-top h2{margin:0;font-family:var(--f-display);font-weight:300;font-size:1.7rem;line-height:1.2}
+.bk-x{width:44px;height:44px;margin:-8px -12px -8px 0;border:0;background:none;color:inherit;font-size:1.8rem;font-weight:300;line-height:1;cursor:pointer}
+.bk .bookbar{grid-template-columns:1fr 1fr}
+.bk .bookbar label{border-bottom:1px solid var(--rule)}
+.bk .bookbar label:nth-of-type(2n){border-right:0}
+.bk .bookbar .btn{grid-column:1/-1;order:3;height:auto;padding:1.25em;background:var(--ember);color:#FBF3E8}
+.bk .bookbar .dp{position:relative;inset:auto;grid-column:1/-1;order:2;width:auto;max-width:none;border:0;border-bottom:1px solid var(--rule);box-shadow:none;animation:none;background:none;padding:18px}
+.bk .dp-months{justify-content:space-between;gap:24px}
+.bk .dp-month{width:100%}
+.bk .dp-dow,.bk .dp-days{grid-template-columns:repeat(7,1fr)}
+
+/* phone: booking bar always within reach; WhatsApp sits inside it so it covers nothing */
+.mbar{display:none}
+@media (max-width:860px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:52px 1fr auto;align-items:stretch;background:var(--paper);color:var(--ink);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar-wa{display:grid;place-items:center;color:#1F7A55;border-right:1px solid var(--line)}
+  .mbar-wa svg{width:24px;height:24px}
+  .mbar-d{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:9px 14px;cursor:pointer;min-width:0;line-height:1.25}
+  .mbar-d small{display:block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .mbar-d span{display:block;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar .btn.btn-primary{border-radius:0;height:60px;padding:0 1.7em;background:var(--ember);color:#FBF3E8}
+  body:has(.mbar) .wa{display:none}
+  body:has(.mbar) .ftr{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body:has(.mbar) .hero-copy,body:has(.mbar) .phero-copy{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  body:has(.mbar) .sun{bottom:84px}
+  .bk{width:100%;margin:auto 0 0;max-height:94dvh;padding:20px 16px calc(18px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0}
+  .bk .bookbar .dp{padding:16px 6px}
+}
+
 /* sun indicator (signature) */
 .sun{position:fixed;left:22px;bottom:28px;z-index:30;width:30px;height:120px;pointer-events:none;mix-blend-mode:normal;opacity:0;transition:opacity .6s}
 .sun.on{opacity:1}
@@ -466,6 +501,7 @@ p{text-wrap:pretty;max-width:62ch}
 .dp-field.active{color:var(--gold)}
 .form .dp-field{border-bottom:1px solid var(--rule);padding:10px 0;width:100%}
 .form .dp-field.active{color:var(--ember);border-color:var(--ember)}
+.bk .dp-field.active{color:var(--ember)}
 .dp{position:absolute;z-index:40;top:calc(100% + 10px);left:0;width:max-content;max-width:calc(100vw - 32px);background:var(--paper);color:var(--ink);border:1px solid rgba(42,27,18,.1);box-shadow:0 30px 60px -20px rgba(21,16,12,.45),0 8px 18px -8px rgba(21,16,12,.25);padding:22px 24px 18px;text-transform:none;letter-spacing:0;font-size:1rem;animation:dpIn .28s var(--ease)}
 .dp[hidden]{display:none}
 @keyframes dpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}

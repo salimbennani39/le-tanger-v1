@@ -54,7 +54,7 @@
     return BOOK + '?' + q.toString().replace(/%5B/g, '[').replace(/%5D/g, ']');
   }
   const defaultBook = bookUrl(ymd(today), ymd(tomorrow));
-  $$('[data-book]').forEach(a => { a.href = defaultBook; a.target = '_blank'; a.rel = 'noopener'; });
+  $$('a[data-book]').forEach(a => { a.href = defaultBook; });
 
   /* ---------- date picker (replaces the browser's native calendar) ---------- */
   const fmtField = new Intl.DateTimeFormat(LOC, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -68,7 +68,7 @@
   function datePicker(form, defaults) {
     const [iIn, iOut] = $$('input[type=date]', form);
     if (!iIn || !iOut) return;
-    let start = defaults ? TODAY : '', end = defaults ? ymd(tomorrow) : '', mode = 'start', hover = '';
+    let start = defaults ? defaults.a : '', end = defaults ? defaults.b : '', mode = 'start', hover = '';
     const field = inp => { inp.type = 'hidden'; const b = document.createElement('button'); b.type = 'button'; b.className = 'dp-field'; b.setAttribute('aria-haspopup', 'dialog'); inp.after(b); return b; };
     const bIn = field(iIn), bOut = field(iOut);
     const pop = document.createElement('div');
@@ -164,16 +164,57 @@
   }
 
   /* booking bar */
-  $$('.bookbar').forEach(f => {
-    datePicker(f, true);
+  /* the dates a guest picks are remembered for the visit, so they are asked only once */
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('lt-dates')); } catch {}
+  if (saved && !(saved.a >= TODAY && saved.b > saved.a)) saved = null;
+  const showDates = () => {
+    if (!saved) return;
+    const short = new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'short' });
+    $$('[data-book-dates]').forEach(x => { x.textContent = `${short.format(toD(saved.a))} - ${short.format(toD(saved.b))}`; });
+  };
+  const goBook = (a, b, adults, children) => {
+    saved = { a, b, adults, children };
+    try { sessionStorage.setItem('lt-dates', JSON.stringify(saved)); } catch {}
+    showDates();
+    location.href = bookUrl(a, b, adults, children);
+  };
+  showDates();
+
+  /* every Réserver button: ask for the dates first, then open the booking page in the same tab */
+  const bk = $('dialog.bk');
+  if (bk && bk.showModal) {
+    const f = $('form', bk), i = $('[name=in]', f), o = $('[name=out]', f);
+    if (saved) { $('[name=adults]', f).value = saved.adults; $('[name=children]', f).value = saved.children; }
+    datePicker(f, saved);
+    const pickIn = () => { if ($('.dp', f).hidden) $('.dp-field', f).click(); };
+    $$('[data-book]').forEach(a => a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      bk.showModal();
+      if (!i.value || a.matches('.mbar-d')) pickIn();
+    }));
+    $('.bk-x', bk).addEventListener('click', () => bk.close());
+    bk.addEventListener('click', e => { if (e.target === bk) bk.close(); });
+    bk.addEventListener('close', () => { if (!$('.dp', f).hidden) $('.dp-done', f).click(); });
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!i.value) { pickIn(); return; }
+      goBook(i.value, o.value > i.value ? o.value : addD(i.value, 1), $('[name=adults]', f).value, $('[name=children]', f).value);
+    });
+    addEventListener('pageshow', e => { if (e.persisted && bk.open) bk.close(); });
+  }
+
+  $$('.bookbar:not([data-bk])').forEach(f => {
+    datePicker(f, saved || { a: TODAY, b: ymd(tomorrow) });
     const i = $('[name=in]', f), o = $('[name=out]', f);
     f.addEventListener('submit', e => {
       e.preventDefault();
       const a = i.value || ymd(today), b = o.value && o.value > a ? o.value : addD(a, 1);
-      window.open(bookUrl(a, b, $('[name=adults]', f).value, $('[name=children]', f).value), '_blank', 'noopener');
+      goBook(a, b, $('[name=adults]', f).value, $('[name=children]', f).value);
     });
   });
-  $$('form[data-wa]').forEach(f => datePicker(f, false));
+  $$('form[data-wa]').forEach(f => datePicker(f, null));
 
   /* ---------- tonight's sunset in Tangier (suncalc method) ---------- */
   function sunset(date, lat, lng) {
@@ -204,7 +245,7 @@
     const y = scrollY;
     const threshold = heroEl ? heroEl.offsetHeight - 90 : 10;
     hdr.classList.toggle('solid', y > threshold);
-    hdr.classList.toggle('hide', y > lastY && y > 600 && !document.body.classList.contains('menu-open'));
+    hdr.classList.toggle('hide', innerWidth <= 860 && y > lastY && y > 600 && !document.body.classList.contains('menu-open'));
     lastY = y;
   }
   if (!heroEl) hdr.classList.add('solid');
