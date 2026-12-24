@@ -36,7 +36,7 @@ const privatePool = ['Piscine privée sur terrasse'];
 
 export const rooms = [
   {
-    slug: 'penthouse-piscine-privee-pavillon-3',
+    slug: 'penthouse-piscine-privee-pavillon-3', bookId: 451515,
     hover: 'penthouse-salon',
     title: 'Penthouse', sub: 'Piscine privée · Pavillon 3', seo: "Penthouse avec piscine privée à Tanger, pavillon 3",
     tags: ['vuepiscine', 'privee', 'mer', 'famille'],
@@ -50,7 +50,7 @@ export const rooms = [
     amen: [...privatePool, ...kitchen, ...common],
   },
   {
-    slug: 'penthouse-piscine-privee-pavillon-2',
+    slug: 'penthouse-piscine-privee-pavillon-2', bookId: 451514,
     cover: 'ph2-2', hover: 'ph2-1',
     title: 'Penthouse', sub: 'Piscine privée · Pavillon 2', seo: "Penthouse avec piscine privée à Tanger, pavillon 2",
     tags: ['privee', 'mer', 'famille'],
@@ -64,7 +64,7 @@ export const rooms = [
     amen: [...privatePool, ...kitchen, ...common],
   },
   {
-    slug: 'appartement-2-chambres-vue-mer-panoramique',
+    slug: 'appartement-2-chambres-vue-mer-panoramique', bookId: 301907,
     cover: 'apt2-salon', hover: 'apt2-1',
     title: 'Appartement 2 chambres', sub: 'Vue mer panoramique', seo: "Appartement 2 chambres vue mer panoramique à Tanger",
     tags: ['vuepiscine', 'mer', 'famille'],
@@ -78,7 +78,7 @@ export const rooms = [
     amen: [...kitchen, ...common],
   },
   {
-    slug: 'appartement-1-chambre-piscine-privee',
+    slug: 'appartement-1-chambre-piscine-privee', bookId: 451516,
     cover: 'apt1pool-day', hover: 'penthouse-2',
     title: 'Appartement 1 chambre', sub: 'Piscine privée', seo: "Appartement 1 chambre avec piscine privée à Tanger",
     tags: ['vuepiscine', 'privee', 'jardin'],
@@ -92,7 +92,7 @@ export const rooms = [
     amen: [...privatePool, ...kitchen, ...common],
   },
   {
-    slug: 'suite-piscine-privee',
+    slug: 'suite-piscine-privee', bookId: 451512,
     cover: 'suitepool-salon', hover: 'suitepool-palms',
     title: 'Suite', sub: 'Piscine privée', seo: "Suite avec piscine privée à Tanger",
     tags: ['privee', 'couple'],
@@ -107,7 +107,7 @@ export const rooms = [
     amen: [...privatePool, ...kitchenette, ...common],
   },
   {
-    slug: 'appartement-1-chambre-vue-mer-panoramique',
+    slug: 'appartement-1-chambre-vue-mer-panoramique', bookId: 301915,
     cover: 'apt1pano-salon', hover: 'apt1pano-1',
     title: 'Appartement 1 chambre', sub: 'Vue mer panoramique', seo: "Appartement 1 chambre vue mer panoramique à Tanger",
     tags: ['vuepiscine', 'mer', 'couple'],
@@ -121,7 +121,7 @@ export const rooms = [
     amen: [...kitchenette, ...common],
   },
   {
-    slug: 'appartement-1-chambre-vue-mer',
+    slug: 'appartement-1-chambre-vue-mer', bookId: 301923,
     title: 'Appartement 1 chambre', sub: 'Vue mer', seo: "Appartement 1 chambre vue mer à Tanger",
     tags: ['vuepiscine', 'mer'],
     bedrooms: 1, surface: 45, beds: '2 lits simples', baths: 1, guests: '1 à 2',
@@ -135,7 +135,7 @@ export const rooms = [
     amen: [...kitchenette, ...common],
   },
   {
-    slug: 'suite-vue-jardin',
+    slug: 'suite-vue-jardin', bookId: 451513,
     cover: 'suitegarden-3', hover: 'suitegarden-1',
     title: 'Suite', sub: 'Vue jardin', seo: "Suite vue jardin à Tanger",
     tags: ['jardin', 'couple'],
@@ -149,7 +149,7 @@ export const rooms = [
     amen: [...kitchenette, ...common],
   },
   {
-    slug: 'studio-vue-piscine',
+    slug: 'studio-vue-piscine', bookId: 301924,
     title: 'Studio', sub: 'Vue piscine', seo: "Studio vue piscine à Tanger",
     tags: ['vuepiscine'],
     bedrooms: 1, surface: 30, beds: '2 lits simples', baths: 1, guests: '1 à 2',

@@ -56,7 +56,11 @@ const specs = r => `<ul class="specs">
   <li>${icon.bath}<span>${r.baths} salle${r.baths > 1 ? 's' : ''} de bain</span></li></ul>`;
 const roomName = r => `${r.title} <em>${r.sub.toLowerCase()}</em>`;
 const roomPlain = r => `${r.title}, ${r.sub.toLowerCase()}`;
-const book = (label = 'Réserver', cls = 'btn btn-primary') => `<a class="${cls}" data-book href="https://direct-book.com/properties/LeTangerResidenceHoteliereDIRECT">${label}</a>`;
+let ROOM = null; /* the room of the page being built: its Réserver buttons open the booking page on that room */
+const roomAttr = r => r ? ` data-room="${r.bookId}" data-label="${roomPlain(r)}"` : '';
+const book = (label = 'Réserver', cls = 'btn btn-primary', r = ROOM) => `<a class="${cls}" data-book${roomAttr(r)} href="https://direct-book.com/properties/LeTangerResidenceHoteliereDIRECT${r ? `?roomTypeId=${r.bookId}` : ''}">${label}</a>`;
+/* WhatsApp message started for the guest, who fills in the dates */
+const stayWa = () => `${site.whatsapp}?text=${encodeURIComponent(['Bonjour, je souhaite réserver un séjour au Tanger.', ...(ROOM ? [roomPlain(ROOM)] : []), 'Date d’arrivée :', 'Date de départ :', 'Nombre de personnes :'].join('\n'))}`;
 
 const NAV = [
   ['residences.html', 'Résidences'],
@@ -74,7 +78,8 @@ const MORE = [['a-propos.html', 'Le lieu'], ['contact.html', 'Contact'], ['blog.
 /* home is served at / (not /index.html) */
 const cleanPath = path => path === 'index.html' ? '' : path;
 const homeHref = P => P || './';
-function layout({ path, title, desc, body, current = '', tones = false, light = false, ogImg = 'hero-pool-sunset', cta = null, article = false, css = '', js = '' }) {
+function layout({ path, title, desc, body, current = '', tones = false, light = false, ogImg = 'hero-pool-sunset', cta = null, article = false, css = '', js = '', room = null }) {
+  ROOM = room;
   const depth = path.split('/').length - 1;
   P = '../'.repeat(depth);
   const nav = NAV.map(([h, l]) => `<a href="${P}${h}"${current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
@@ -134,16 +139,17 @@ const go=()=>h.classList.remove('hold'),end=Date.now()+2000;setTimeout(go,2000);
 ${html}
 </main>
 ${footer()}
-<a class="wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${icon.wa}</a>
-${cta ? '' : `<div class="mbar"><a class="mbar-wa" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${icon.wa}</a><button type="button" class="mbar-d" data-book><small>Vos dates</small><span data-book-dates>Choisir</span></button>${book()}</div>
+<a class="wa" href="${cta ? groupWa() : stayWa()}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${icon.wa}</a>
+${cta ? '' : `<div class="mbar"><a class="mbar-wa" href="${stayWa()}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${icon.wa}</a><button type="button" class="mbar-d" data-book${roomAttr(room)}><small>Vos dates</small><span data-book-dates>Choisir</span></button>${book()}</div>
 <dialog class="bk ground-paper" aria-label="Choisir vos dates">
   <div class="bk-top"><h2>Vos dates</h2><button type="button" class="bk-x" aria-label="Fermer">×</button></div>
+  <p class="bk-room" hidden><span></span><button type="button">Voir toutes les résidences</button></p>
   <form class="bookbar" data-bk>
     <label>Arrivée<input type="date" name="in"></label>
     <label>Départ<input type="date" name="out"></label>
     <label>Adultes<select name="adults">${[1, 2, 3, 4, 5, 6].map(n => `<option${n === 2 ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
     <label>Enfants<select name="children">${[0, 1, 2, 3, 4].map(n => `<option>${n}</option>`).join('')}</select></label>
-    <button class="btn btn-primary" type="submit">Voir les disponibilités</button>
+    <button class="btn btn-primary" type="submit">Réserver</button>
   </form>
 </dialog>`}
 ${tones ? '<div class="sun" aria-hidden="true"><div class="clip"><div class="disc"></div></div><div class="hz"></div><div class="t">après-midi</div></div>' : ''}
@@ -164,7 +170,7 @@ function footer() {
         <div class="social">
           <a href="${site.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon.ig}</a>
           <a href="${site.social.snapchat}" target="_blank" rel="noopener" aria-label="Snapchat">${icon.snap}</a>
-          <a href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon.wa}</a>
+          <a href="${stayWa()}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon.wa}</a>
         </div>
       </div>
       <div><h4>Séjourner</h4><ul>
@@ -210,7 +216,7 @@ const closing = (title = 'Le soleil se couche.<br><em>Restez encore un peu&nbsp;
   <div class="wrap">
     <h2 class="display d-xl rv">${title}</h2>
     <p class="rv rv-d1">${text}</p>
-    <form class="bookbar rv rv-d2" aria-label="Vérifier les disponibilités">
+    <form class="bookbar rv rv-d2"${roomAttr(ROOM)} aria-label="Vérifier les disponibilités">
       <label>Arrivée<input type="date" name="in" required></label>
       <label>Départ<input type="date" name="out" required></label>
       <label>Adultes<select name="adults">${[1, 2, 3, 4, 5, 6].map(n => `<option${n === 2 ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
@@ -458,7 +464,7 @@ page('residences.html', {
           <h2 class="display d-l">${roomName(r)}</h2>
           <p class="lead">${r.hook}</p>
           ${specs(r)}
-          <div class="ritem-ctas">${book()}<a class="btn btn-line" href="${P}residences/${r.slug}.html">Découvrir ${icon.arrow}</a></div>
+          <div class="ritem-ctas">${book('Réserver', 'btn btn-primary', r)}<a class="btn btn-line" href="${P}residences/${r.slug}.html">Découvrir ${icon.arrow}</a></div>
         </div>
       </article>`).join('')}
     </div>
@@ -548,7 +554,7 @@ rooms.forEach((r, i) => {
   const next = rooms[(i + 1) % rooms.length], prev = rooms[(i - 1 + rooms.length) % rooms.length];
   const layoutCls = ['g-wide', 'g-2', 'g-3', 'g-3', 'g-2', 'g-2', 'g-2', 'g-wide'];
   page(`residences/${r.slug}.html`, {
-    title: `${r.seo} · Le Tanger`, current: 'residences.html', css: `room.css?v=${VER.room}`, ogImg: r.imgs[0],
+    title: `${r.seo} · Le Tanger`, current: 'residences.html', room: r, css: `room.css?v=${VER.room}`, ogImg: r.imgs[0],
     /* what search engines read about this room; it only repeats what the page shows */
     ld: (tr, l) => {
       const base = `https://letanger.com/${l.dir}`, url = `${base}residences/${r.slug}.html`;
@@ -582,7 +588,7 @@ ${pageHero({ media: r.hero || r.imgs[0], alt: roomPlain(r), eyebrow: `<a href="$
     <aside class="sticky">
       <p class="eyebrow">Équipements</p>
       <ul class="amen">${r.amen.map(a => `<li>${a}</li>`).join('')}</ul>
-      <div style="display:flex;gap:16px;margin-top:2rem;flex-wrap:wrap">${book()}<a class="btn btn-ghost" href="${site.whatsapp}" target="_blank" rel="noopener">Une question ?</a></div>
+      <div style="display:flex;gap:16px;margin-top:2rem;flex-wrap:wrap">${book()}<a class="btn btn-ghost" href="${stayWa()}" target="_blank" rel="noopener">Une question ?</a></div>
     </aside>
   </div>
 </section>
@@ -969,7 +975,7 @@ posts.forEach(p => page(`journal/${p.slug}.html`, {
   <aside class="post-facts"><p class="eyebrow">En bref</p><dl>${p.facts.map(([k, v]) => `<div><dt>${k[0]}</dt><dd>${v[0]}</dd></div>`).join('')}</dl></aside>
   ${p.sections.map(([h, paras]) => `<section><h2>${h[0]}</h2>${paras.map(x => `<p>${x[0]}</p>`).join('')}</section>`).join('')}
   ${p.links ? `<p class="post-links">${p.links.map(([h, t]) => `<a href="${P}${h}">${t[0]}</a>`).join(' ')}</p>` : ''}
-  <div class="post-cta">${book()}<a class="btn btn-ghost" href="${site.whatsapp}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+  <div class="post-cta">${book()}<a class="btn btn-ghost" href="${stayWa()}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
   <section class="post-faq"><h2>Questions fréquentes</h2>${p.faq.map(([q, a]) => `<details><summary>${q[0]}</summary><p>${a[0]}</p></details>`).join('')}</section>
   <p class="muted post-src"><span>Sources :</span> <span>${p.sources}</span></p>
 </div></article>

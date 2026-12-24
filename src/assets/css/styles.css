@@ -245,6 +245,9 @@ html:has(.bk[open]){overflow:hidden}
 .bk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .bk-top h2{margin:0;font-family:var(--f-display);font-weight:300;font-size:1.7rem;line-height:1.2}
 .bk-x{width:44px;height:44px;margin:-8px -12px -8px 0;border:0;background:none;color:inherit;font-size:1.8rem;font-weight:300;line-height:1;cursor:pointer}
+.bk-room{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 18px;margin:-8px 0 14px}
+.bk-room[hidden]{display:none}
+.bk-room button{padding:10px 0;border:0;background:none;color:var(--ink-soft);font:inherit;font-size:.92rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .bk .bookbar{grid-template-columns:1fr 1fr}
 .bk .bookbar label{border-bottom:1px solid var(--rule)}
 .bk .bookbar label:nth-of-type(2n){border-right:0}

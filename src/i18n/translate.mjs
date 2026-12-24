@@ -17,7 +17,7 @@ function walk(html, visit) {
     if (tok[0] === '<') {
       let t = tok.replace(ATTR, (m, name, v) => (wordy(v) ? ` ${name}="${visit(v)}"` : m));
       if (META.test(t)) t = t.replace(/content="([^"]*)"/, (m, v) => (wordy(v) ? `content="${visit(v)}"` : m));
-      t = t.replace(WA, (m, pre, q) => `${pre}${encodeURIComponent(visit(decodeURIComponent(q)))}"`);
+      t = t.replace(WA, (m, pre, q) => `${pre}${encodeURIComponent(decodeURIComponent(q).split('\n').map(visit).join('\n'))}"`);
       return t;
     }
     if (!tok.trim()) return tok;

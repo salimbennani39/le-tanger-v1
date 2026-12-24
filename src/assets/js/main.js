@@ -41,7 +41,7 @@
   const tomorrow = new Date(today.getTime() + 864e5);
 
   /* ---------- booking links: same link everywhere, dates refreshed daily ---------- */
-  function bookUrl(inD, outD, adults = 2, children = 0) {
+  function bookUrl(inD, outD, adults = 2, children = 0, room = '') {
     const q = new URLSearchParams();
     q.set('locale', LANG);
     q.set('items[0][adults]', adults);
@@ -51,10 +51,10 @@
     q.set('checkInDate', inD);
     q.set('checkOutDate', outD);
     q.set('trackPage', 'no');
+    if (room) q.set('roomTypeId', room); /* the booking page then opens on this room */
     return BOOK + '?' + q.toString().replace(/%5B/g, '[').replace(/%5D/g, ']');
   }
-  const defaultBook = bookUrl(ymd(today), ymd(tomorrow));
-  $$('a[data-book]').forEach(a => { a.href = defaultBook; });
+  $$('a[data-book]').forEach(a => { a.href = bookUrl(ymd(today), ymd(tomorrow), 2, 0, a.dataset.room); });
 
   /* ---------- date picker (replaces the browser's native calendar) ---------- */
   const fmtField = new Intl.DateTimeFormat(LOC, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -173,11 +173,11 @@
     const short = new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'short' });
     $$('[data-book-dates]').forEach(x => { x.textContent = `${short.format(toD(saved.a))} - ${short.format(toD(saved.b))}`; });
   };
-  const goBook = (a, b, adults, children) => {
+  const goBook = (a, b, adults, children, room) => {
     saved = { a, b, adults, children };
     try { sessionStorage.setItem('lt-dates', JSON.stringify(saved)); } catch {}
     showDates();
-    location.href = bookUrl(a, b, adults, children);
+    location.href = bookUrl(a, b, adults, children, room);
   };
   showDates();
 
@@ -187,10 +187,15 @@
     const f = $('form', bk), i = $('[name=in]', f), o = $('[name=out]', f);
     if (saved) { $('[name=adults]', f).value = saved.adults; $('[name=children]', f).value = saved.children; }
     datePicker(f, saved);
+    let room = '';
+    const chosen = $('.bk-room', bk);
+    const setRoom = (id, name) => { room = id || ''; chosen.hidden = !room; $('span', chosen).textContent = name || ''; };
+    $('button', chosen).addEventListener('click', () => { setRoom(); $('.bk-x', bk).focus(); });
     const pickIn = () => { if ($('.dp', f).hidden) $('.dp-field', f).click(); };
     $$('[data-book]').forEach(a => a.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
+      setRoom(a.dataset.room, a.dataset.label);
       bk.showModal();
       if (!i.value || a.matches('.mbar-d')) pickIn();
     }));
@@ -200,7 +205,7 @@
     f.addEventListener('submit', e => {
       e.preventDefault();
       if (!i.value) { pickIn(); return; }
-      goBook(i.value, o.value > i.value ? o.value : addD(i.value, 1), $('[name=adults]', f).value, $('[name=children]', f).value);
+      goBook(i.value, o.value > i.value ? o.value : addD(i.value, 1), $('[name=adults]', f).value, $('[name=children]', f).value, room);
     });
     addEventListener('pageshow', e => { if (e.persisted && bk.open) bk.close(); });
   }
@@ -211,7 +216,7 @@
     f.addEventListener('submit', e => {
       e.preventDefault();
       const a = i.value || ymd(today), b = o.value && o.value > a ? o.value : addD(a, 1);
-      goBook(a, b, $('[name=adults]', f).value, $('[name=children]', f).value);
+      goBook(a, b, $('[name=adults]', f).value, $('[name=children]', f).value, f.dataset.room);
     });
   });
   $$('form[data-wa]').forEach(f => datePicker(f, null));
